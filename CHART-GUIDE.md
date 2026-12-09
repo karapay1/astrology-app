@@ -169,7 +169,7 @@ NEWID: {
   ],
 
   houses: [
-    { num: 1, sign: "Aquarius", theme: "Self, body, temperament", occupants: [],
+    { num: 1, sign: "Aquarius", theme: "Identity, body, temperament, first impressions", occupants: [],
       meaning: "..." },             // Houses tab
     // ... all 12
   ],
@@ -198,7 +198,11 @@ NEWID: {
     total: 337, average: 28,
     intro: "...",
     rows: [ { house: 1, sign: "Aquarius", bindus: 29, note: "..." }, /* 12 rows */ ],
-    takeaways: [ "...", "...", "..." ],  // "What does this mean for you", 3–4 items
+    // "What does this mean for you": 3 items, each { title, text, note? }.
+    // title is a short label ("Highest Score", "High Scores", "Lowest Scores").
+    // text is one or two sentences, shown large. note is optional supporting detail.
+    // Do not write a timing item: the page builds "Timing" from the rows.
+    takeaways: [ { title: "...", text: "...", note: "..." } ],
   },
 }
 ```
@@ -475,6 +479,10 @@ there, and the chart ruler Saturn strong in the 10th)
 - [ ] Em dashes: none in mottos, cards, story or highlight titles; under 20 total
 - [ ] No banned words, phrases or sentence shapes (§4 Hard limits)
 - [ ] No jargon in prose, highlight titles, house meanings or ashtakavarga notes
+- [ ] Any Vedic term the copy does use (maraka, yogakaraka, navamsa…) is in
+      `data/glossary-terms.js` and has an entry in `learn.html` (A–Z tab). The site
+      links and explains listed terms automatically; unlisted ones show as
+      bare jargon.
 - [ ] Theme labels match the table in §4
 
 **After saving**

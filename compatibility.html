@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chart compatibility · Vedic Astrology Birth Chart</title>
+  <title>Chart compatibility · Vedic Birth Chart</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Geist:wght@300;400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Foreground */
@@ -48,6 +48,7 @@
 
       --font-display: "Bricolage Grotesque", Helvetica, Arial, sans-serif;
       --font-base: "Geist", Helvetica, Arial, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
       --font-symbols: "Apple Symbols", "Symbols", sans-serif;
 
       /* Font weights */
@@ -121,8 +122,8 @@
     }
     @media (max-width: 768px) { .site-header { padding-top: 28px; } }
     .site-logo {
-      font-family: var(--font-display); font-size: var(--text-size-md);
-      font-weight: var(--text-weight-xbold); line-height: var(--text-line-height-compressed);
+      font-family: var(--font-serif); font-size: 1.5rem;   /* 24px · matches index.html --text-size-lg */
+      font-weight: var(--text-weight-reg); line-height: var(--text-line-height-compressed);
       color: var(--color-foreground-intense); text-decoration: none;
     }
     .site-logo:hover { text-decoration: none; }
@@ -326,7 +327,7 @@
 <div class="wrap">
 
   <div class="site-header">
-    <a class="site-logo" href="index.html">Vedic Astrology Birth Chart</a>
+    <a class="site-logo" href="index.html">Vedic Birth Chart</a>
     <a class="back" href="index.html">← Back to charts</a>
   </div>
 
