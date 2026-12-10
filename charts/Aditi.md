@@ -266,62 +266,62 @@ Your path points toward building yourself, and your gift is looking after others
 
 ## The Houses (Bhavas)
 
-### House 1 · Capricorn · Self, body, temperament
+### House 1 · Capricorn · Identity, body, temperament, first impressions
 **Occupants:** Moon, Rahu
 
 Capricorn rises with the Moon and Rahu on it, so you look composed and capable while feeling and wanting more than you show. Jupiter looks at this house from your seventh and adds warmth and protection. Saturn, your chart ruler, is in the twelfth, which means a lot of your self-building happens out of sight.
 
-### House 2 · Aquarius · Wealth, speech, family, food
+### House 2 · Aquarius · Money, speech, family, food
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Aquarius sets your values and your way of speaking: independent and thoughtful. Its ruler, Saturn, sits in your twelfth house and looks back at this one. Money and family security come slowly and steadily, sometimes through work abroad or behind the scenes.
 
-### House 3 · Pisces · Courage, effort, siblings, skills
+### House 3 · Pisces · Effort, siblings, skills, short trips
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Pisces makes your effort and communication imaginative and intuitive. Its ruler, Jupiter, is at its strongest and looks straight at this house. It is the best-supported area in your chart, so writing, teaching, creative skills and self-started projects tend to be rewarded.
 
-### House 4 · Aries · Home, mother, comfort, inner peace
+### House 4 · Aries · Mother, property, comfort, emotional security
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Aries gives you a lively, independent home life. Its ruler, Mars, sits in your fifth house, so home and creativity are linked and you want a house that supports your passions. This area is well backed, and a settled home is within reach.
 
-### House 5 · Taurus · Creativity, children, romance, mind
+### House 5 · Taurus · Children, intelligence, self-expression, pleasure
 **Occupants:** Mars
 
 Retrograde Mars sits here and pushes patient, determined energy into creativity, romance and study. Your three planets in the eleventh house all look at this one, so your creative work connects closely to your goals and your circle.
 
-### House 6 · Gemini · Work, health, service, obstacles
+### House 6 · Gemini · Daily routines, service, illness, rivals
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Gemini suits daily work that has variety and plenty of thinking and talking. Its ruler, Mercury, sits in your eleventh house, and Saturn looks at this one, which gives you discipline in your routines and your health. This area is strongly backed.
 
-### House 7 · Cancer · Partnership, marriage, the public
+### House 7 · Cancer · Partnership, marriage, contracts, the public
 **Occupants:** Jupiter, Ketu
 
 Jupiter at its strongest sits here, one of the best placements for partnership. Spouses, mentors and clients tend to bring wisdom and growth. Ketu adds a fated or detached note, and your Moon and Rahu look across from your first house.
 
-### House 8 · Leo · Transformation, depth, shared resources
+### House 8 · Leo · Sudden change, secrets, shared money, inheritance
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Leo makes change and shared resources a matter of pride, recognition and self-expression. Its ruler, the Sun, sits in your eleventh house, so upheavals and shared money often link to your circle and your goals. Mars looks at this house and adds drive to research and crisis work.
 
-### House 9 · Virgo · Fortune, dharma, higher learning, father
+### House 9 · Virgo · Luck, higher learning, teachers, father
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Virgo makes your beliefs practical, analytical and service-minded. Its ruler, Mercury, sits in your eleventh house, so luck flows through clever, well-connected people and your own intelligence. Saturn's glance adds discipline, and this area is well backed.
 
-### House 10 · Libra · Career, status, authority, public role
+### House 10 · Libra · Status, reputation, authority, public role
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Libra suits a career built on diplomacy, taste, fairness and working with people. Its ruler, Venus, sits in your eleventh house, so professional success comes through your network and long-term goals. Venus is overshadowed by the Sun, so your talents need to be made visible.
 
-### House 11 · Scorpio · Gains, networks, aspirations
+### House 11 · Scorpio · Income, friends, groups, hopes
 **Occupants:** Sun, Mercury, Venus
 
 Three planets sit here, which makes friends and ambitions the busiest part of your life. Your Sun, Mercury and Venus bring your sense of self, your mind and your creativity into the group. Mars and Jupiter both look at this house, and the right circle is a strong source of opportunity.
 
-### House 12 · Sagittarius · Release, spirituality, seclusion, foreign
+### House 12 · Sagittarius · Rest, solitude, expenses, foreign places
 **Occupants:** Saturn
 
 Saturn, your chart ruler, sits here and pulls you toward solitude, study, spiritual practice, foreign places and work behind the scenes. Mars looks at this house too. It scores lowest in your chart, so protect your rest on purpose and give your private work a public outlet.
@@ -362,10 +362,9 @@ Total 337 bindus across 12 signs · average ~28.
 | 12th | Sagittarius | 20 | The lowest in your chart. Rest, retreat and spending need deliberate care, especially with Saturn here. |
 
 **What it means:**
-- Your house of effort and skills (Pisces, 35) scores highest, so your own initiative and communication are your best-supported ground.
-- Daily work (33), fortune (32), home (30) and gains (30) also score well, so those areas have solid backing.
-- Rest (Sagittarius, 20) scores lowest, and partnership (Cancer) sits at 24. Protect your downtime and spending, and lean on Jupiter's quality in partnership since the points alone won't carry it.
-- For timing, Jupiter and Saturn tend to give better results while they cross your high-scoring signs, such as Pisces or Gemini.
+- **Highest Score:** Your house of effort and skills (Pisces, 35) scores highest, so your own initiative and communication are your best-supported ground.
+- **High Scores:** Daily work (33), fortune (32), home (30) and gains (30) also score well, so those areas have solid backing.
+- **Lowest Scores:** Rest (Sagittarius, 20) scores lowest, and partnership (Cancer) sits at 24. Protect your downtime and spending, and lean on Jupiter's quality in partnership since the points alone won't carry it.
 
 ---
 *Generated from the birth-chart data (VedAstro · Swiss Ephemeris · Raman ayanamsa). Vedic astrology is a symbolic language describing tendencies, not fixed verdicts.*

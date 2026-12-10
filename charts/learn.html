@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn · Vedic Birth Chart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@100..900&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-foreground-faint:         #6A6862;  /* 4.52:1 on background-subtle */
+      --color-foreground-subtle:        #6F4925;
+      --color-foreground-default:       #663100;
+      --color-foreground-intense:       #411F00;
+      --color-foreground-brand-default: #812781;
+      --color-foreground-brand-subtle:  #0774D6;
+      --color-foreground-inverse:       #F2EFEA;
+      --color-background-default:       #F2EFEA;
+      --color-background-subtle:        #EBE7E0;
+      --color-background-intense:       #D2CDC5;
+      --color-border-default:           #D2CDC5;
+      --color-border-intense:           #706E68;
+      --font-display: "Bricolage Grotesque", Helvetica, Arial, sans-serif;
+      --font-base: "Geist", Helvetica, Arial, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --maxw: 1080px;
+
+      --spacing-1: 0.25rem;
+      --spacing-2: 0.5rem;
+      --spacing-3: 0.75rem;
+      --spacing-4: 1rem;
+      --spacing-5: 1.25rem;
+      --spacing-6: 1.5rem;
+      --spacing-7: 2rem;
+      --spacing-8: 2.5rem;
+      --spacing-9: 3rem;
+      --spacing-10: 3.5rem;
+      --spacing-11: 4rem;
+      --spacing-12: 5rem;
+
+      --text-size-xxs: 0.75rem;
+      --text-size-xs:  0.875rem;
+      --text-size-sm:  1rem;
+      --text-size-md:  1.25rem;
+      --text-size-lg:  1.5rem;
+      --text-size-xl:  1.75rem;
+      --text-size-2xl: 2.5rem;
+
+      --text-weight-lt:    300;
+      --text-weight-reg:   400;
+      --text-weight-med:   500;
+      --text-weight-semi:  600;
+      --text-weight-bold:  600;
+      --text-weight-xbold: 700;
+
+      --text-line-height-compressed: 1.1;
+      --text-line-height-tight:      1.25;
+      --text-line-height-normal:     1.5;
+      --text-line-height-relaxed:    1.625;
+
+      --border-radius-sm: 2px;
+      --border-radius-md: 4px;
+      --border-radius-lg: 6px;
+      --border-radius-xl: 8px;
+      --border-radius-2xl: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--color-background-default);
+      color: var(--color-foreground-default);
+      font-family: var(--font-base);
+      font-weight: var(--text-weight-lt);
+      line-height: var(--text-line-height-relaxed);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 32px var(--spacing-12);
+    }
+    @media (max-width: 640px) { .wrap { padding: 0 18px var(--spacing-12); } }
+
+    /* ── Page header ── */
+    .kicker {
+      font-family: var(--font-display);
+      font-size: var(--text-size-xxs);
+      font-weight: var(--text-weight-bold);
+      color: var(--color-foreground-faint);
+      letter-spacing: 0;
+      margin-bottom: var(--spacing-2);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: var(--text-weight-xbold);
+      font-size: var(--text-size-2xl);
+      line-height: var(--text-line-height-tight);
+      color: var(--color-foreground-intense);
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--spacing-3);
+    }
+    .sub {
+      font-family: var(--font-base);
+      font-size: var(--text-size-md);
+      font-weight: var(--text-weight-lt);
+      color: var(--color-foreground-subtle);
+      margin: 0 0 var(--spacing-8);
+      line-height: var(--text-line-height-normal);
+    }
+
+    /* ── Jump nav ── */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-9);
+      padding-bottom: var(--spacing-7);
+      border-bottom: 1px solid var(--color-border-default);
+    }
+    .jump-nav a {
+      font-family: var(--font-display);
+      font-size: var(--text-size-xs);
+      font-weight: var(--text-weight-med);
+      color: var(--color-foreground-brand-subtle);
+      text-decoration: none;
+      padding: 4px 10px;
+      background: var(--color-background-subtle);
+      border-radius: var(--border-radius-2xl);
+      border: 1px solid var(--color-border-default);
+      transition: background 0.15s;
+    }
+    .jump-nav a:hover {
+      background: var(--color-background-intense);
+      color: var(--color-foreground-intense);
+    }
+
+    /* ── Section heading ── */
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: var(--text-size-xl);
+      font-weight: var(--text-weight-xbold);
+      color: var(--color-foreground-intense);
+      line-height: var(--text-line-height-tight);
+      margin: var(--spacing-10) 0 var(--spacing-5);
+      padding-bottom: var(--spacing-3);
+      border-bottom: 2px solid var(--color-background-intense);
+    }
+
+    /* ── Entry cards ── */
+    .entry {
+      margin-bottom: var(--spacing-6);
+      padding: var(--spacing-6);
+      background: var(--color-background-subtle);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--border-radius-xl);
+    }
+    .entry-term {
+      font-family: var(--font-display);
+      font-size: var(--text-size-md);
+      font-weight: var(--text-weight-xbold);
+      color: var(--color-foreground-intense);
+      line-height: var(--text-line-height-tight);
+      margin: 0 0 4px;
+    }
+    .entry-term .transliteration {
+      font-weight: var(--text-weight-reg);
+      font-style: italic;
+      color: var(--color-foreground-subtle);
+      font-size: var(--text-size-sm);
+    }
+    .entry-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: var(--text-size-xxs);
+      font-weight: var(--text-weight-bold);
+      letter-spacing: 0;
+      color: var(--color-foreground-brand-default);
+      background: #F7EDFF;
+      border-radius: var(--border-radius-2xl);
+      padding: 2px 8px;
+      margin-bottom: var(--spacing-3);
+    }
+    .entry-body {
+      font-size: var(--text-size-xs);
+      line-height: var(--text-line-height-relaxed);
+      color: var(--color-foreground-default);
+      font-weight: var(--text-weight-lt);
+    }
+    .entry-body p { margin: 0 0 10px; }
+    .entry-body p:last-child { margin-bottom: 0; }
+    .entry-body strong {
+      font-weight: var(--text-weight-bold);
+      color: var(--color-foreground-intense);
+    }
+
+    /* ── Nakshatra grid ── */
+    .nakshatra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--spacing-4);
+      margin-top: var(--spacing-5);
+    }
+    .nak-card {
+      background: var(--color-background-default);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-4) var(--spacing-5);
+    }
+    .nak-card-name {
+      font-family: var(--font-display);
+      font-size: var(--text-size-sm);
+      font-weight: var(--text-weight-bold);
+      color: var(--color-foreground-intense);
+      margin: 0 0 2px;
+    }
+    .nak-card-detail {
+      font-size: var(--text-size-xxs);
+      color: var(--color-foreground-subtle);
+      line-height: 1.5;
+      font-weight: var(--text-weight-reg);
+    }
+    .nak-card-meaning {
+      font-size: var(--text-size-xs);
+      color: var(--color-foreground-default);
+      font-weight: var(--text-weight-lt);
+      margin-top: 6px;
+    }
+
+    /* ── Shadbala table ── */
+    .table-wrap { overflow-x: auto; margin-top: var(--spacing-4); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-size-xs);
+    }
+    th {
+      font-family: var(--font-display);
+      font-weight: var(--text-weight-bold);
+      font-size: var(--text-size-xxs);
+      letter-spacing: 0;
+      color: var(--color-foreground-faint);
+      text-align: left;
+      padding: var(--spacing-2) var(--spacing-3);
+      border-bottom: 2px solid var(--color-border-default);
+    }
+    td {
+      padding: var(--spacing-2) var(--spacing-3);
+      border-bottom: 1px solid var(--color-border-default);
+      color: var(--color-foreground-default);
+      font-weight: var(--text-weight-lt);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: var(--text-weight-med); color: var(--color-foreground-intense); }
+
+    /* ── Footer ── */
+    .page-footer {
+      margin-top: var(--spacing-12);
+      padding-top: var(--spacing-7);
+      border-top: 1px solid var(--color-border-default);
+      font-size: var(--text-size-xxs);
+      color: var(--color-foreground-faint);
+      font-weight: var(--text-weight-reg);
+    }
+  
+    /* ─── SITE HEADER (matches compatibility.html) ─── */
+    .site-header {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4);
+      padding: var(--spacing-9) 0 var(--spacing-6);
+      border-bottom: 1px solid var(--color-border-default);
+      margin-bottom: var(--spacing-8);
+    }
+    @media (max-width: 768px) { .site-header { padding-top: 28px; } }
+    .site-logo {
+      font-family: var(--font-serif); font-size: var(--text-size-lg); font-weight: var(--text-weight-reg);
+      line-height: var(--text-line-height-compressed); color: var(--color-foreground-intense); text-decoration: none;
+    }
+    .back { font-family: var(--font-base); font-size: var(--text-size-xs); font-weight: var(--text-weight-med);
+      color: var(--color-foreground-intense); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    :focus { outline: none; }
+    :focus-visible { outline: 2px solid var(--color-foreground-intense); outline-offset: 2px; }
+    h1 { overflow-wrap: anywhere; min-width: 0; }
+    .sub { max-width: 720px; }
+
+    /* ─── TABS ─── */
+    .learn-tabs {
+      position: sticky; top: 0; z-index: 5;
+      display: flex; flex-wrap: wrap; gap: 0 var(--spacing-6);
+      background: var(--color-background-default);
+      border-bottom: 1px solid var(--color-border-default);
+      margin-bottom: var(--spacing-9);
+    }
+    .learn-tab {
+      display: block; padding: var(--spacing-4) 0 var(--spacing-3);
+      font-family: var(--font-display); font-size: var(--text-size-sm); font-weight: var(--text-weight-med);
+      color: var(--color-foreground-subtle); text-decoration: none; white-space: nowrap;
+      border-bottom: 3px solid transparent; margin-bottom: -1px;
+    }
+    .learn-tab:hover { color: var(--color-foreground-intense); }
+    .learn-tab[aria-selected="true"] { color: var(--color-foreground-intense); font-weight: var(--text-weight-xbold); border-bottom-color: var(--color-foreground-intense); }
+    @media (max-width: 768px) {
+      .learn-tabs { gap: 0 var(--spacing-5); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -18px; margin-right: -18px; padding: 0 18px; }
+      .learn-tabs::-webkit-scrollbar { display: none; }
+      .learn-tab { font-size: var(--text-size-xs); padding: var(--spacing-3) 0 var(--spacing-2); }
+    }
+    .learn-panel[hidden] { display: none; }
+
+    /* ─── GUIDES ─── */
+    .guide-head { max-width: 760px; margin-bottom: var(--spacing-8); }
+    .guide-head h2 {
+      font-family: var(--font-display); font-size: var(--text-size-2xl); font-weight: var(--text-weight-xbold);
+      line-height: var(--text-line-height-tight); letter-spacing: -0.02em; color: var(--color-foreground-intense);
+      margin: 0 0 var(--spacing-4); overflow-wrap: anywhere;
+    }
+    .guide-lede { font-family: var(--font-serif); font-size: var(--text-size-xl); line-height: 1.25; color: var(--color-foreground-default); margin: 0; }
+    .guide-q {
+      display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--spacing-7);
+      padding: var(--spacing-7) 0; border-top: 1px solid var(--color-border-default);
+      scroll-margin-top: 72px;
+    }
+    .guide-q h3 {
+      font-family: var(--font-display); font-size: var(--text-size-md); font-weight: var(--text-weight-semi);
+      line-height: var(--text-line-height-tight); color: var(--color-foreground-intense); margin: 0;
+    }
+    .guide-a { max-width: 680px; font-size: var(--text-size-sm); line-height: var(--text-line-height-normal); font-weight: var(--text-weight-reg); color: var(--color-foreground-default); }
+    .guide-a p { margin: 0 0 var(--spacing-4); }
+    .guide-a > :last-child { margin-bottom: 0; }
+    .guide-a strong { font-weight: var(--text-weight-semi); color: var(--color-foreground-intense); }
+    .guide-a a, .page-footer a { color: var(--color-foreground-intense); text-decoration: underline; text-underline-offset: 3px; }
+    .guide-list { margin: 0 0 var(--spacing-4); border-top: 1px solid var(--color-border-default); }
+    .guide-list > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--spacing-4); padding: var(--spacing-2) 0; border-bottom: 1px solid var(--color-border-default); }
+    .guide-list dt { font-family: var(--font-display); font-weight: var(--text-weight-semi); color: var(--color-foreground-intense); }
+    .guide-list dd { margin: 0; color: var(--color-foreground-subtle); }
+    .guide-list-2 > div { grid-template-columns: 160px minmax(0, 1fr); }
+    .guide-steps { margin: 0 0 var(--spacing-4); padding-left: var(--spacing-5); }
+    .guide-steps li { margin-bottom: var(--spacing-2); }
+    .guide-foot {
+      display: flex; flex-direction: column; gap: var(--spacing-5);
+      padding: var(--spacing-7) 0 0; border-top: 1px solid var(--color-border-default);
+    }
+    .guide-see {
+      align-self: flex-start; display: inline-block; padding: var(--spacing-3) var(--spacing-5);
+      background: var(--color-foreground-intense); color: var(--color-foreground-inverse);
+      font-family: var(--font-display); font-size: var(--text-size-sm); font-weight: var(--text-weight-semi);
+      text-decoration: none; white-space: nowrap;
+    }
+    .guide-see::after { content: " →"; }
+    .guide-see:hover { background: var(--color-foreground-default); }
+    .guide-terms { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--spacing-2) var(--spacing-4); font-size: var(--text-size-xs); }
+    .guide-terms-label { font-family: var(--font-display); font-weight: var(--text-weight-semi); color: var(--color-foreground-subtle); }
+    .guide-terms a { color: var(--color-foreground-intense); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    @media (max-width: 768px) {
+      .guide-head h2 { font-size: var(--text-size-xl); }
+      .guide-lede { font-size: var(--text-size-lg); }
+      .guide-q { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-3); padding: var(--spacing-6) 0; }
+      .guide-list > div, .guide-list-2 > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    }
+
+    /* ─── A–Z: square corners and site link colour ─── */
+    .entry, .nak-card { border-radius: 0; scroll-margin-top: 72px; }
+    .section-heading { scroll-margin-top: 72px; }
+    .jump-nav a { border-radius: 0; color: var(--color-foreground-intense); }
+    .entry-tag { border-radius: 0; }
+    .entry.is-target { outline: 2px solid var(--color-foreground-intense); outline-offset: 2px; }
+    .guide-q.is-target h3 { text-decoration: underline; text-underline-offset: 4px; }
+    html, body { overflow-x: clip; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="site-header">
+      <a class="site-logo" href="index.html">Vedic Birth Chart</a>
+      <a class="back" href="index.html">← Back to charts</a>
+    </div>
+
+    <h1>Learn</h1>
+    <p class="sub">How to read your chart, one page at a time. Start with the basics, or open the guide for the page you're on.</p>
+
+    <nav class="learn-tabs" role="tablist" aria-label="Guides">
+      <a class="learn-tab" role="tab" id="t-basics" href="#basics" aria-controls="basics">Basics</a>
+      <a class="learn-tab" role="tab" id="t-planets" href="#planets" aria-controls="planets">Planets</a>
+      <a class="learn-tab" role="tab" id="t-houses" href="#houses" aria-controls="houses">Houses</a>
+      <a class="learn-tab" role="tab" id="t-almanac" href="#almanac" aria-controls="almanac">Birth almanac</a>
+      <a class="learn-tab" role="tab" id="t-energy-map" href="#energy-map" aria-controls="energy-map">Energy map</a>
+      <a class="learn-tab" role="tab" id="t-timing" href="#timing" aria-controls="timing">Timing</a>
+      <a class="learn-tab" role="tab" id="t-compatibility" href="#compatibility" aria-controls="compatibility">Compatibility</a>
+      <a class="learn-tab" role="tab" id="t-glossary" href="#glossary" aria-controls="glossary">A–Z glossary</a>
+    </nav>
+
+    <!-- ═══════════════ BASICS ═══════════════ -->
+    <section class="learn-panel" id="basics" role="tabpanel" aria-labelledby="t-basics">
+      <div class="guide-head">
+        <h2>How a birth chart works</h2>
+        <p class="guide-lede">A birth chart is a map of the sky at the moment you were born. Four pieces do most of the work: planets, signs, houses and your rising sign.</p>
+      </div>
+      <div class="guide-qs">
+        <article class="guide-q" id="basics-chart">
+          <h3>What is a birth chart?</h3>
+          <div class="guide-a">
+            <p>It records where the Sun, the Moon and the planets were, as seen from the place you were born, at the minute you were born. Vedic astrology, called Jyotish in India, reads that map as a set of tendencies: what comes easily, what takes work, and when things tend to shift.</p>
+            <p>It describes the weather, and you still choose what to do in it. Every reading on this site is written that way.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="basics-planets">
+          <h3>Planets: what is acting</h3>
+          <div class="guide-a">
+            <p>Vedic astrology uses nine planets. Seven are bodies you can see in the sky. Rahu and Ketu are two points where the Moon's path crosses the Sun's, and they're read like planets.</p>
+            <p>Each planet stands for one part of you and one part of life.</p>
+            <dl class="guide-list">
+              <div><dt>Sun</dt><dd>your core self, energy and confidence</dd></div>
+              <div><dt>Moon</dt><dd>feelings, moods and what makes you feel safe</dd></div>
+              <div><dt>Mars</dt><dd>drive, courage and how you handle conflict</dd></div>
+              <div><dt>Mercury</dt><dd>thinking, talking and learning</dd></div>
+              <div><dt>Jupiter</dt><dd>growth, wisdom, teachers and luck</dd></div>
+              <div><dt>Venus</dt><dd>love, beauty, pleasure and comfort</dd></div>
+              <div><dt>Saturn</dt><dd>time, discipline, hard work and staying power</dd></div>
+              <div><dt>Rahu</dt><dd>hunger for more, ambition and the unfamiliar</dd></div>
+              <div><dt>Ketu</dt><dd>letting go, insight and what you already know</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="guide-q" id="basics-signs">
+          <h3>Signs: the style it acts in</h3>
+          <div class="guide-a">
+            <p>The twelve signs, Aries through Pisces, are equal slices of the sky. A planet takes on the style of the sign it sits in. Venus in fiery Leo loves out loud. Venus in careful Virgo shows love by helping.</p>
+            <dl class="guide-list guide-list-2">
+              <div><dt>Aries</dt><dd>bold, quick, direct</dd></div>
+              <div><dt>Taurus</dt><dd>steady, patient, sensual</dd></div>
+              <div><dt>Gemini</dt><dd>curious, chatty, quick-minded</dd></div>
+              <div><dt>Cancer</dt><dd>caring, protective, emotional</dd></div>
+              <div><dt>Leo</dt><dd>warm, proud, generous</dd></div>
+              <div><dt>Virgo</dt><dd>precise, useful, analytical</dd></div>
+              <div><dt>Libra</dt><dd>fair, social, balanced</dd></div>
+              <div><dt>Scorpio</dt><dd>intense, private, determined</dd></div>
+              <div><dt>Sagittarius</dt><dd>open, idealistic, adventurous</dd></div>
+              <div><dt>Capricorn</dt><dd>patient, ambitious, practical</dd></div>
+              <div><dt>Aquarius</dt><dd>inventive, independent, group-minded</dd></div>
+              <div><dt>Pisces</dt><dd>imaginative, kind, spiritual</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="guide-q" id="basics-houses">
+          <h3>Houses: where it shows up</h3>
+          <div class="guide-a">
+            <p>Your chart splits life into twelve areas called houses: self, money, siblings, home, creativity, work, partnership and so on around the circle. A planet in a house brings its energy to that area of your life.</p>
+            <p>The <a href="#houses">Houses guide</a> covers all twelve.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="basics-rising">
+          <h3>Rising sign: where the houses start</h3>
+          <div class="guide-a">
+            <p>Your rising sign (also called the ascendant, or lagna) is the sign that was coming up over the eastern horizon when you were born. It becomes your 1st house, the next sign becomes your 2nd, and so on.</p>
+            <p>The rising sign changes about every two hours, which is why the time of birth matters so much. Two people born on the same day can have the same planets in the same signs but in different houses.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="basics-together">
+          <h3>Reading the three together</h3>
+          <div class="guide-a">
+            <p>Most lines in a chart combine all three. Take "Venus in Leo in the 7th house":</p>
+            <ul class="guide-steps">
+              <li><strong>Venus</strong> is what's acting: love and beauty.</li>
+              <li><strong>Leo</strong> is the style: warm, generous, a little showy.</li>
+              <li><strong>The 7th house</strong> is where it shows up: partnership.</li>
+            </ul>
+            <p>Put together, that's someone who is warm and openly affectionate with partners and draws people in easily.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="basics-sidereal">
+          <h3>Why my Vedic sign is different</h3>
+          <div class="guide-a">
+            <p>Western astrology ties the signs to the seasons. Vedic astrology ties them to the stars. Over the centuries the two have drifted about 24 degrees apart, so many people's Vedic Sun sign is one sign earlier than their Western one.</p>
+            <p>Neither is wrong. They're two different ways of dividing the sky.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="basics-site">
+          <h3>Where to go next</h3>
+          <div class="guide-a">
+            <p>Start with your Overview for the big picture: your rising sign, Moon and Sun. Then try Planets for each planet in depth, Houses for each area of life, the Birth almanac for the quality of the day you were born, and the Energy map for which areas get the most support.</p>
+            <p>Every chart page has a "Learn more" link that opens its guide here.</p>
+          </div>
+        </article>
+      </div>
+      <div class="guide-foot">
+        <a class="guide-see" href="index.html">Open your Overview</a>
+        <div class="guide-terms"><span class="guide-terms-label">Terms used here</span>
+          <a href="#jyotish">Jyotish</a><a href="#graha">Planet (graha)</a><a href="#rashi">Sign (rashi)</a><a href="#bhava">House (bhava)</a><a href="#lagna">Rising sign (lagna)</a><a href="#rahu-ketu">Rahu and Ketu</a><a href="#ayanamsa">Sidereal zodiac</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PLANETS ═══════════════ -->
+    <section class="learn-panel" id="planets" role="tabpanel" aria-labelledby="t-planets" hidden>
+      <div class="guide-head">
+        <h2>Reading the Planets page</h2>
+        <p class="guide-lede">Each planet gets its own page: where it sits, how strong it is, which parts of life it's in charge of, and how to work with it.</p>
+      </div>
+      <div class="guide-qs">
+        <article class="guide-q" id="planets-label">
+          <h3>What the strength label means</h3>
+          <div class="guide-a">
+            <p>Under each planet's name is a label like "Own sign · Strong". It describes how comfortable the planet is in its sign, from best to hardest:</p>
+            <dl class="guide-list">
+              <div><dt>Exalted · Strongest</dt><dd>the one sign where the planet is at its peak</dd></div>
+              <div><dt>Root sign · Strong</dt><dd>a stretch of its own sign where it works most reliably</dd></div>
+              <div><dt>Own sign · Strong</dt><dd>a sign it rules, like being at home</dd></div>
+              <div><dt>Friendly sign · Supported</dt><dd>a sign ruled by a friendly planet</dd></div>
+              <div><dt>Neutral sign · Steady</dt><dd>neither helped nor held back</dd></div>
+              <div><dt>Enemy sign · Strained</dt><dd>a sign ruled by a rival, so it takes more attention</dd></div>
+              <div><dt>Debilitated · Needs effort</dt><dd>the one sign where it's weakest; its gifts grow with practice</dd></div>
+            </dl>
+            <p>A planet very close to the Sun is called combust. The Sun's glare drowns it out, so it tends to work through your sense of self rather than on its own.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="planets-points">
+          <h3>Planet strength points</h3>
+          <div class="guide-a">
+            <p>The points come from shadbala, a traditional six-part score that adds up a planet's position, direction, timing, motion and more. The page compares each planet with the others in your chart, so "your strongest planet" means strongest for you.</p>
+            <p>Rahu and Ketu aren't physical bodies, so they don't get strength points.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="planets-rules">
+          <h3>Life areas a planet governs</h3>
+          <div class="guide-a">
+            <p>Every sign has a ruling planet. Wherever that sign falls in your chart, its ruler has a say in that house, even when it sits somewhere else. Most planets rule two signs, so they carry two areas of life with them.</p>
+            <p>That's why a planet's condition can ripple into houses it doesn't sit in. A planet that rules both a house of action (the 4th, 7th or 10th) and a house of luck (the 5th or 9th) is called a yogakaraka, the most helpful planet in the chart.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="planets-star">
+          <h3>Birth star and quarter</h3>
+          <div class="guide-a">
+            <p>Besides the twelve signs, the sky is split into 27 narrower slices called nakshatras, or birth stars. Each one adds its own flavour on top of the sign. Each birth star has four quarters (padas), which narrow it down further.</p>
+            <p>Every birth star also has a ruling planet. When a planet sits in a star it rules, its own nature comes through twice as strongly.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="planets-inner">
+          <h3>The inner chart</h3>
+          <div class="guide-a">
+            <p>The navamsa is a second chart made by splitting each sign into nine parts. It shows the quality a planet carries underneath, especially in relationships and long-term purpose. Astrologers say it shows more as you get older.</p>
+            <p>When a planet is in the same sign in both charts, it's consistent inside and out. When the signs differ, the planet has two layers.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="planets-strengthen">
+          <h3>Strengthening a planet</h3>
+          <div class="guide-a">
+            <p>Each planet page ends with a traditional practice: a short mantra, the deity linked to the planet and the best weekday for it. The ease and challenge scores (0 to 60) show whether a planet leans toward bringing ease or challenge, which is how the page picks the planets most worth strengthening.</p>
+            <p>These are devotional and reflective practices. They work alongside real-world effort and never replace it.</p>
+          </div>
+        </article>
+      </div>
+      <div class="guide-foot">
+        <a class="guide-see" href="index.html#planets">Open your Planets page</a>
+        <div class="guide-terms"><span class="guide-terms-label">Terms used here</span>
+          <a href="#uccha-neecha">Exalted and debilitated</a><a href="#moolatrikona">Root sign</a><a href="#swakshetra">Own sign</a><a href="#combust">Combust</a><a href="#shadbala">Planet strength</a><a href="#bhava-lord">House ruler</a><a href="#yogakaraka">Yogakaraka</a><a href="#nakshatra">Birth star</a><a href="#pada">Pada</a><a href="#divisional-charts">Inner chart</a><a href="#ishta-kashta">Ease and challenge</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ HOUSES ═══════════════ -->
+    <section class="learn-panel" id="houses" role="tabpanel" aria-labelledby="t-houses" hidden>
+      <div class="guide-head">
+        <h2>The twelve houses</h2>
+        <p class="guide-lede">Houses are the areas of your life. The sign on a house sets its style, and the planets in it bring their energy there.</p>
+      </div>
+      <div class="guide-qs">
+        <article class="guide-q" id="houses-list">
+          <h3>What each house covers</h3>
+          <div class="guide-a">
+            <dl class="guide-list guide-houses">
+              <div><dt>1st · Self</dt><dd>identity, body, temperament and first impressions</dd></div>
+              <div><dt>2nd · Resources and voice</dt><dd>money, speech, family and food</dd></div>
+              <div><dt>3rd · Courage and communication</dt><dd>effort, siblings, skills and short trips</dd></div>
+              <div><dt>4th · Home and inner life</dt><dd>mother, property, comfort and emotional security</dd></div>
+              <div><dt>5th · Creativity and romance</dt><dd>children, intelligence, self-expression and pleasure</dd></div>
+              <div><dt>6th · Work and health</dt><dd>daily routines, service, illness and rivals</dd></div>
+              <div><dt>7th · Relationships</dt><dd>partnership, marriage, contracts and the public</dd></div>
+              <div><dt>8th · Depth and transformation</dt><dd>sudden change, secrets, shared money and inheritance</dd></div>
+              <div><dt>9th · Fortune and beliefs</dt><dd>luck, higher learning, teachers and father</dd></div>
+              <div><dt>10th · Career</dt><dd>status, reputation, authority and public role</dd></div>
+              <div><dt>11th · Gains and networks</dt><dd>income, friends, groups and hopes</dd></div>
+              <div><dt>12th · Release and spirituality</dt><dd>rest, solitude, expenses and foreign places</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="guide-q" id="houses-empty">
+          <h3>What if a house is empty?</h3>
+          <div class="guide-a">
+            <p>Most charts have several empty houses, since there are nine planets and twelve houses. An empty house still works. It runs through its ruler, the planet that rules the sign on it. Look up where that planet sits to see how that area of life plays out.</p>
+            <dl class="guide-list guide-list-2">
+              <div><dt>Aries, Scorpio</dt><dd>Mars</dd></div>
+              <div><dt>Taurus, Libra</dt><dd>Venus</dd></div>
+              <div><dt>Gemini, Virgo</dt><dd>Mercury</dd></div>
+              <div><dt>Cancer</dt><dd>Moon</dd></div>
+              <div><dt>Leo</dt><dd>Sun</dd></div>
+              <div><dt>Sagittarius, Pisces</dt><dd>Jupiter</dd></div>
+              <div><dt>Capricorn, Aquarius</dt><dd>Saturn</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="guide-q" id="houses-busy">
+          <h3>What if a house is crowded?</h3>
+          <div class="guide-a">
+            <p>Three or more planets in one house make that area a big theme of your life. It gets a lot of energy, and the planets there have to share it, so it's often both rewarding and eventful.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="houses-kinds">
+          <h3>Pillar, luck and growth houses</h3>
+          <div class="guide-a">
+            <p>Astrologers group the houses by what they do:</p>
+            <ul class="guide-steps">
+              <li><strong>Pillar houses (1st, 4th, 7th, 10th)</strong> hold up your life: self, home, partnership and career. Planets here act strongly and visibly.</li>
+              <li><strong>Luck houses (1st, 5th, 9th)</strong> bring ease, creativity and good fortune.</li>
+              <li><strong>Growth houses (6th, 8th, 12th)</strong> cover effort, change and letting go. They're harder, and they build resilience.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="guide-q" id="houses-chart">
+          <h3>Reading the square chart</h3>
+          <div class="guide-a">
+            <p>The square chart is drawn in the South Indian style. Each box is always the same sign: Pisces is the top-left box, and the signs run clockwise from there. The box marked "Ascendant" is your rising sign and your 1st house. Count clockwise from it to find the rest.</p>
+            <p>Planets are shown as short codes with their degree in the sign: Su Sun, Mo Moon, Ma Mars, Me Mercury, Ju Jupiter, Ve Venus, Sa Saturn, Ra Rahu, Ke Ketu.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="houses-aspects">
+          <h3>Planets that reach other houses</h3>
+          <div class="guide-a">
+            <p>A planet also influences houses it doesn't sit in, called an aspect. Every planet looks at the house straight across from it, seven houses on. Mars also looks four and eight houses on, Jupiter five and nine, and Saturn three and ten.</p>
+          </div>
+        </article>
+      </div>
+      <div class="guide-foot">
+        <a class="guide-see" href="index.html#houses">Open your Houses page</a>
+        <div class="guide-terms"><span class="guide-terms-label">Terms used here</span>
+          <a href="#bhava">House (bhava)</a><a href="#bhava-lord">House ruler</a><a href="#lagna">Rising sign</a><a href="#trines">Trines</a><a href="#drishti">Aspect</a><a href="#rahu-ketu">Rahu and Ketu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ BIRTH ALMANAC ═══════════════ -->
+    <section class="learn-panel" id="almanac" role="tabpanel" aria-labelledby="t-almanac" hidden>
+      <div class="guide-head">
+        <h2>The birth almanac</h2>
+        <p class="guide-lede">The chart shows where the planets were. The almanac, or panchanga, describes the quality of the moment itself, the same way a traditional Indian calendar describes every day.</p>
+      </div>
+      <div class="guide-qs">
+        <article class="guide-q" id="almanac-five">
+          <h3>The five parts</h3>
+          <div class="guide-a">
+            <p>Panchanga means "five limbs". Each is worked out from the Sun, the Moon and the calendar:</p>
+            <dl class="guide-list">
+              <div><dt>Weekday</dt><dd>each day of the week is ruled by a planet: Sunday the Sun, Monday the Moon, Tuesday Mars, Wednesday Mercury, Thursday Jupiter, Friday Venus, Saturday Saturn</dd></div>
+              <div><dt>Lunar day</dt><dd>one of 30 days in the Moon's cycle, 15 while it grows toward full and 15 while it shrinks</dd></div>
+              <div><dt>Birth star</dt><dd>the nakshatra the Moon was in, which is the most personal of the five</dd></div>
+              <div><dt>Sun–Moon combination</dt><dd>one of 27 yogas, worked out from the Sun's and Moon's positions added together</dd></div>
+              <div><dt>Half lunar day</dt><dd>one of 11 karanas, each covering half a lunar day, linked to the kind of work it suits</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="guide-q" id="almanac-phase">
+          <h3>Waxing and waning Moon</h3>
+          <div class="guide-a">
+            <p>Being born while the Moon was growing (Shukla Paksha, the bright half) is read as forward-moving and outward. Born while it was shrinking (Krishna Paksha, the dark half), the reading turns more inward and reflective. Neither half is better than the other.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="almanac-hour">
+          <h3>Hour ruler and lunar month</h3>
+          <div class="guide-a">
+            <p>The hour ruler comes from an old system that hands each hour after sunrise to a planet in a fixed order, starting with the planet that rules the weekday. The planet ruling your birth hour adds a little of its colour.</p>
+            <p>The lunar month is the Indian calendar month you were born in. Each one starts at a new Moon, so they don't line up exactly with Western months.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="almanac-weight">
+          <h3>How much does it matter?</h3>
+          <div class="guide-a">
+            <p>The almanac adds fine detail. Your planets, houses and rising sign carry most of the weight, and the almanac shades them. Where it repeats a theme from the chart, such as a Tuesday birth for someone with a strong Mars, that theme gets louder.</p>
+          </div>
+        </article>
+      </div>
+      <div class="guide-foot">
+        <a class="guide-see" href="index.html#panchanga">Open your Birth almanac</a>
+        <div class="guide-terms"><span class="guide-terms-label">Terms used here</span>
+          <a href="#panchanga">Panchanga</a><a href="#tithi">Lunar day (tithi)</a><a href="#nakshatra">Birth star</a><a href="#pada">Pada</a><a href="#yoga">Yoga</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ENERGY MAP ═══════════════ -->
+    <section class="learn-panel" id="energy-map" role="tabpanel" aria-labelledby="t-energy-map" hidden>
+      <div class="guide-head">
+        <h2>Reading the energy map</h2>
+        <p class="guide-lede">The energy map scores each area of your life by how much help it gets from the planets. It's called ashtakavarga, "eight sources of points".</p>
+      </div>
+      <div class="guide-qs">
+        <article class="guide-q" id="energy-points">
+          <h3>Where the points come from</h3>
+          <div class="guide-a">
+            <p>Eight sources, the seven visible planets and your rising sign, each look at every sign and either give it a point or don't. A point is called a bindu. Add them up and each sign gets a score, usually between 18 and 40.</p>
+            <p>Every chart's points add up to 337, so the average is about 28. That makes scores easy to compare from one person to the next.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="energy-colours">
+          <h3>What the colours mean</h3>
+          <div class="guide-a">
+            <ul class="guide-steps">
+              <li><strong>Green, 30 or more:</strong> strong support. Things there tend to come more easily.</li>
+              <li><strong>No colour, 25 to 29:</strong> around average.</li>
+              <li><strong>Red, under 25:</strong> less support, so that area asks for more deliberate effort.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="guide-q" id="energy-sign">
+          <h3>The sign next to each area</h3>
+          <div class="guide-a">
+            <p>Each row is one house, one area of life. The sign shown with it is the sign that sat over that house when you were born. The house tells you what area it is, and the sign tells you the style it runs in.</p>
+            <p>Gemini over the 5th house gives creativity and romance a curious, chatty flavour. Capricorn over the same house would make it more patient and goal-driven.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="energy-low">
+          <h3>Is a low score bad?</h3>
+          <div class="guide-a">
+            <p>No. A low score means that area gets less help, so it rewards patience and care. Plenty of people build their best work in a low-scoring area because they give it the most attention.</p>
+            <p>The score is one layer. A strong planet in a low-scoring house can still do a lot of good there, so read this page alongside Planets and Houses.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="energy-timing">
+          <h3>How the scores drive timing</h3>
+          <div class="guide-a">
+            <p>When a slow planet like Jupiter or Saturn moves through one of your high-scoring signs, that area of life tends to go more smoothly for a while. The Timing note at the bottom of the energy map lists those windows with real dates. The <a href="#timing">Timing guide</a> explains how they're worked out.</p>
+          </div>
+        </article>
+      </div>
+      <div class="guide-foot">
+        <a class="guide-see" href="index.html#ashtakavarga">Open your Energy map</a>
+        <div class="guide-terms"><span class="guide-terms-label">Terms used here</span>
+          <a href="#ashtakavarga">Ashtakavarga</a><a href="#bindu">Bindu</a><a href="#bhava">House</a><a href="#transit">Transit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TIMING ═══════════════ -->
+    <section class="learn-panel" id="timing" role="tabpanel" aria-labelledby="t-timing" hidden>
+      <div class="guide-head">
+        <h2>How timing works</h2>
+        <p class="guide-lede">Your birth chart stays fixed, but the planets keep moving. When a slow planet passes over a sensitive part of your chart, that part of life gets busier.</p>
+      </div>
+      <div class="guide-qs">
+        <article class="guide-q" id="timing-transits">
+          <h3>What is a transit?</h3>
+          <div class="guide-a">
+            <p>A transit is where a planet is in the sky now, compared with your birth chart. Fast planets like the Moon cross a sign in a couple of days, so their effect passes quickly. Slow planets mark long stretches of life.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="timing-slow">
+          <h3>Why Jupiter and Saturn</h3>
+          <div class="guide-a">
+            <p><strong>Jupiter</strong> spends about a year in each sign and goes round the whole zodiac in about 12 years. It tends to bring growth, opportunity and help from others.</p>
+            <p><strong>Saturn</strong> spends about two and a half years in each sign, about 29 years for the full circle. It tends to bring structure, responsibility and results earned through hard work.</p>
+            <p>Because they move slowly, each visit is a long, steady window you can plan around.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="timing-windows">
+          <h3>Your dated windows</h3>
+          <div class="guide-a">
+            <p>The energy map picks your highest-scoring signs, then lists the next times Jupiter or Saturn moves through them. The dates are worked out from today each time you open the page, so they stay current.</p>
+            <p>A window marked "Now" is open already. Its end date is when the planet finally leaves that sign.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="timing-retro">
+          <h3>Why some windows overlap</h3>
+          <div class="guide-a">
+            <p>For a few months each year, Earth overtakes the outer planets, so they seem to move backward. Astrologers call this retrograde. A planet can step back into the sign it just left, then return. Each window runs from its first entry to its final exit, so two windows can overlap for a while.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="timing-dates">
+          <h3>Why other sites show different dates</h3>
+          <div class="guide-a">
+            <p>The dates are calculated with the Swiss Ephemeris, the standard astronomy library astrologers use, and the Raman ayanamsa, the same setting used for every chart on this site. Sites that use the Lahiri setting put these sign changes a few weeks later. Western sites use a different zodiac altogether, so their dates differ by months.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="timing-dasha">
+          <h3>Life periods (dashas)</h3>
+          <div class="guide-a">
+            <p>Vedic astrology's main timing tool is the dasha system. It divides your life into nine long periods, each run by one planet, in the same order for everyone: Ketu 7 years, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19 and Mercury 17, 120 years in all.</p>
+            <p>Where you start depends on your Moon. Your first period belongs to the planet that rules your Moon's birth star, and only the part of it the Moon still had to cross is left at birth. Each period splits into nine sub-periods in the same order, starting with its own planet.</p>
+            <p>A period brings its planet's themes forward, especially in the houses that planet sits in and rules in your chart. Transits sit on top: a good Jupiter or Saturn window lands best when it lines up with a period that switches on the same part of life.</p>
+          </div>
+        </article>
+      </div>
+      <div class="guide-foot">
+        <a class="guide-see" href="index.html#periods">See your life periods</a>
+        <a class="guide-see" href="index.html#ashtakavarga">See your windows on the Energy map</a>
+        <div class="guide-terms"><span class="guide-terms-label">Terms used here</span>
+          <a href="#transit">Transit</a><a href="#dasha">Dasha</a><a href="#ayanamsa">Ayanamsa</a><a href="#ashtakavarga">Ashtakavarga</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ COMPATIBILITY ═══════════════ -->
+    <section class="learn-panel" id="compatibility" role="tabpanel" aria-labelledby="t-compatibility" hidden>
+      <div class="guide-head">
+        <h2>Reading a compatibility report</h2>
+        <p class="guide-lede">The compatibility page compares two charts three ways: a traditional score from the two Moons, the closest contacts between your planets, and where each person lands in the other's life.</p>
+      </div>
+      <div class="guide-qs">
+        <article class="guide-q" id="compat-moon">
+          <h3>The Moon match score</h3>
+          <div class="guide-a">
+            <p>Vedic astrology matches people by their Moons, because the Moon stands for feelings and daily comfort. The traditional method, ashtakoota ("eight parts"), runs eight checks on the two Moon signs and birth stars and adds them up out of 36. Eighteen is the traditional pass mark, and above 24 counts as a good match.</p>
+            <dl class="guide-list">
+              <div><dt>Outlook (Varna) · 1</dt><dd>whether you approach duty and work in a similar way</dd></div>
+              <div><dt>Pull (Vashya) · 2</dt><dd>who tends to take the lead</dd></div>
+              <div><dt>Wellbeing (Tara) · 3</dt><dd>whether you're good for each other's wellbeing</dd></div>
+              <div><dt>Physical match (Yoni) · 4</dt><dd>how your physical rhythms fit, read through animal pairs</dd></div>
+              <div><dt>Friendship (Graha Maitri) · 5</dt><dd>whether the planets ruling your Moon signs get along</dd></div>
+              <div><dt>Temperament (Gana) · 6</dt><dd>how alike your instincts are</dd></div>
+              <div><dt>Moon distance (Bhakoot) · 7</dt><dd>how far apart your Moons sit, and what that does to emotional needs</dd></div>
+              <div><dt>Health and children (Nadi) · 8</dt><dd>a check traditionally tied to health and children</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="guide-q" id="compat-rel">
+          <h3>Partners, friends and family</h3>
+          <div class="guide-a">
+            <p>The full 36-point score was designed for marriage. For friends and family, the page keeps the four checks that apply to any relationship (wellbeing, friendship, temperament and Moon distance), which come to 21 points.</p>
+            <p>Some checks traditionally ran one way, from one partner to the other. This site scores them both ways and averages them, so the result doesn't depend on who's listed first.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="compat-contacts">
+          <h3>Planet contacts</h3>
+          <div class="guide-a">
+            <p>This part compares the exact degrees of the two charts' planets. Planets close together blend. Planets 120 or 60 degrees apart flow easily. Planets 90 or 180 degrees apart create tension, which often shows up as attraction plus friction.</p>
+            <p>Exact-degree contacts come from Western practice. They're included because they show which pairs of planets light each other up most strongly. Traditional Vedic reading leans more on the sign-based aspects in the Houses guide.</p>
+          </div>
+        </article>
+        <article class="guide-q" id="compat-overlays">
+          <h3>Where you land in each other's lives</h3>
+          <div class="guide-a">
+            <p>Each person's planets also fall into the other person's houses. Your Venus in someone's 10th house, for example, means you bring warmth and support to their career. The page lists the most telling of these for both people.</p>
+          </div>
+        </article>
+      </div>
+      <div class="guide-foot">
+        <a class="guide-see" href="compatibility.html">Open Compatibility</a>
+        <div class="guide-terms"><span class="guide-terms-label">Terms used here</span>
+          <a href="#ashtakoota">Ashtakoota</a><a href="#nakshatra">Birth star</a><a href="#drishti">Aspect</a><a href="#bhava">House</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ A–Z GLOSSARY ═══════════════ -->
+    <section class="learn-panel" id="glossary" role="tabpanel" aria-labelledby="t-glossary" hidden>
+      <div class="guide-head">
+        <h2>A–Z glossary</h2>
+        <p class="guide-lede">Plain-English definitions for the Sanskrit and Indian terms used across this site, with a little history behind each one.</p>
+      </div>
+    <!-- Jump nav -->
+    <nav class="jump-nav" aria-label="Jump to section">
+      <a href="#chart-basics">Chart basics</a>
+      <a href="#nakshatras">Nakshatras</a>
+      <a href="#az-planets">Planets &amp; strength</a>
+      <a href="#signs">Signs &amp; modalities</a>
+      <a href="#az-timing">Timing systems</a>
+      <a href="#az-almanac">Panchanga</a>
+      <a href="#measurement">Units &amp; measurement</a>
+    </nav>
+
+
+    <!-- ═══════════════════════════════ CHART BASICS ═══════════════════════════════ -->
+    <h2 class="section-heading" id="chart-basics">Chart basics</h2>
+
+    <div class="entry" id="jyotish">
+      <div class="entry-term">Jyotish <span class="transliteration">(jyo-TEESH)</span></div>
+      <span class="entry-tag">System</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The Sanskrit name for the Indian system of astrology. It translates roughly as "science of light" — <em>jyoti</em> means light, and <em>ish</em> refers to the divine. It is one of the six Vedangas (limbs of the Vedas), the body of ancient knowledge that supports the study of sacred texts.</p>
+        <p><strong>History:</strong> Jyotish is one of the oldest astrological traditions in the world, with roots going back at least 3,000 years in the Vedic literature of India. Unlike Western astrology, which moved toward a solar and psychological focus over time, Jyotish retained a strong emphasis on karma, dharma (life purpose), and the precise positions of the moon. It uses the sidereal zodiac — fixed against the actual star constellations — rather than the seasonal (tropical) zodiac used in the West.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="lagna">
+      <div class="entry-term">Lagna / Ascendant <span class="transliteration">(LAHG-nuh)</span></div>
+      <span class="entry-tag">Chart structure</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The zodiac sign rising on the eastern horizon at the exact moment of your birth. It changes roughly every two hours as the Earth rotates, which is why birth time matters so much in Vedic astrology. The Lagna becomes the first house of your chart, and every other house follows from it.</p>
+        <p><strong>What it means:</strong> Your Lagna is not your sun sign. While the sun sign describes your core identity, the Lagna describes how you come across to the world — your appearance, personality, and the lens through which you experience life. In Jyotish, the Lagna is often considered more significant than the sun sign.</p>
+        <p><strong>History:</strong> The word <em>lagna</em> comes from the Sanskrit root meaning "to join" or "to attach" — it marks the point where the sky meets the horizon, where heaven and earth touch. Ancient Vedic astrologers called it the most important point in the chart, the "body" of the person.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="rashi">
+      <div class="entry-term">Rashi <span class="transliteration">(RAH-shee)</span></div>
+      <span class="entry-tag">Chart structure</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A zodiac sign. There are 12 rashis, the same 12 signs used in Western astrology (Aries through Pisces), though their boundaries are shifted backward by about 23–24 degrees from the Western signs because Jyotish uses the sidereal zodiac.</p>
+        <p><strong>History:</strong> The word rashi means "heap" or "mass" in Sanskrit, referring to a cluster of stars. The 12-sign zodiac reached India through contact with Babylonian and Greek astronomy around 300–200 BCE, and was fully integrated into Vedic thought by the early centuries CE. Indian astronomers adapted the Greek signs to their own cosmological framework, linking each sign to a ruling planet (<em>swami</em>), element, and modality.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="bhava">
+      <div class="entry-term">Bhava <span class="transliteration">(BHA-vuh)</span></div>
+      <span class="entry-tag">Chart structure</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A house in the birth chart. There are 12 bhavas, each governing a different area of life — the 1st bhava covers self and body, the 7th covers marriage and partnerships, the 10th covers career and public life, and so on. This site uses <strong>whole-sign houses</strong>, where each bhava is exactly one complete sign.</p>
+        <p><strong>History:</strong> The word <em>bhava</em> means "becoming" or "state of being." The house system reflects the ancient Indian understanding that life unfolds across distinct domains, and that the planets moving through these domains trigger corresponding events and experiences.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="ayanamsa">
+      <div class="entry-term">Ayanamsa <span class="transliteration">(ah-YAH-nahm-suh)</span></div>
+      <span class="entry-tag">Technical</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The correction factor applied to convert a tropical (Western) planetary position into a sidereal (Vedic) position. The two zodiacs diverge because of a slow wobble in Earth's axis called precession — the tropical zodiac drifts forward over centuries while the sidereal zodiac stays anchored to the fixed stars. As of 2024, the difference is roughly 23–24 degrees. This site uses the <strong>Raman ayanamsa</strong> (also called B.V. Raman), one of several competing values used by different schools of Jyotish.</p>
+        <p><strong>History:</strong> Indian astronomers tracked precession as early as the 4th century CE. The word comes from <em>ayana</em> (movement/solstice) and <em>amsha</em> (portion/degree). There are multiple ayanamsa systems in use today — Lahiri (official Indian government standard), Raman, Krishnamurti, and others — and they differ by a degree or two, which can shift a planet into a different sign for someone born on a cusp.</p>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════ NAKSHATRAS ═══════════════════════════════ -->
+    <h2 class="section-heading" id="nakshatras">Nakshatras — lunar mansions</h2>
+
+    <div class="entry" id="nakshatra">
+      <div class="entry-term">Nakshatra <span class="transliteration">(nak-SHA-truh)</span></div>
+      <span class="entry-tag">Lunar zodiac</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> One of 27 lunar mansions — divisions of the sky that the moon passes through over the course of a month. Each nakshatra spans exactly 13 degrees and 20 minutes of the zodiac. Your <strong>birth nakshatra</strong> (also called <em>janma nakshatra</em>) is the one the moon occupied when you were born. Every nakshatra has a ruling planet, a presiding deity, a symbol, and a set of themes that color how its energy expresses.</p>
+        <p><strong>Why 27?</strong> The moon takes about 27.3 days to orbit Earth, so 27 nakshatras give one per day. (A 28th, Abhijit, is sometimes included.) This lunar zodiac predates the 12-sign solar zodiac and is unique to the Indian tradition — it's one of the oldest and most sophisticated features of Jyotish.</p>
+        <p><strong>History:</strong> The nakshatras appear in the Rigveda, one of the oldest texts in the world (c. 1500–1200 BCE). They were the original Indian framework for tracking the sky, long before the 12-sign zodiac arrived from Babylon and Greece. Each nakshatra carries rich mythology, and its deity and symbol often describe the psychological or karmic quality of that portion of the sky.</p>
+        <p><strong>On this site:</strong> Nico's ascendant falls in <a href="#rohini">Rohini</a> nakshatra within Taurus — Rohini adds specific nuance beyond what Taurus alone describes.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="pada">
+      <div class="entry-term">Pada <span class="transliteration">(PAH-duh)</span></div>
+      <span class="entry-tag">Lunar zodiac</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A quarter of a nakshatra. Each nakshatra is divided into 4 padas of 3 degrees 20 minutes each. The pada a planet occupies further refines its expression — each pada corresponds to one of the 12 signs, cycling through Aries, Taurus, Gemini, Cancer repeatedly across all 27 nakshatras.</p>
+        <p>The word <em>pada</em> means "foot" or "step" in Sanskrit — as in one step along the path of a nakshatra.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-size:var(--text-size-sm);font-weight:var(--text-weight-bold);color:var(--color-foreground-intense);margin:var(--spacing-7) 0 var(--spacing-4);">All 27 nakshatras</h3>
+    <div class="nakshatra-grid">
+
+      <div class="nak-card" id="ashwini">
+        <div class="nak-card-name">1. Ashwini</div>
+        <div class="nak-card-detail">Aries 0°–13°20' · Ruler: Ketu · Deity: Ashwini Kumaras (twin healers)</div>
+        <div class="nak-card-meaning">The horse-headed healers. Themes of swift beginnings, healing energy, and pioneering spirit. The first nakshatra — associated with fresh starts and rapid movement.</div>
+      </div>
+
+      <div class="nak-card" id="bharani">
+        <div class="nak-card-name">2. Bharani</div>
+        <div class="nak-card-detail">Aries 13°20'–26°40' · Ruler: Venus · Deity: Yama (god of death and dharma)</div>
+        <div class="nak-card-meaning">The bearer. Themes of transformation, birth and death cycles, restraint, and carrying burdens. Associated with the creative and destructive power of Venus.</div>
+      </div>
+
+      <div class="nak-card" id="krittika">
+        <div class="nak-card-name">3. Krittika</div>
+        <div class="nak-card-detail">Aries 26°40'–Taurus 10° · Ruler: Sun · Deity: Agni (fire god)</div>
+        <div class="nak-card-meaning">The cutters (the Pleiades). Themes of purification, sharp clarity, willpower, and burning away the unnecessary. Strong and fierce energy.</div>
+      </div>
+
+      <div class="nak-card" id="rohini">
+        <div class="nak-card-name">4. Rohini ✦</div>
+        <div class="nak-card-detail">Taurus 10°–23°20' · Ruler: Moon · Deity: Brahma (creator)</div>
+        <div class="nak-card-meaning">The red one (the star Aldebaran). Themes of beauty, fertility, creativity, sensuality, and growth. Considered the most beloved of the nakshatras — the moon's favorite. <strong>Nico's ascendant is in Rohini.</strong></div>
+      </div>
+
+      <div class="nak-card" id="mrigashira">
+        <div class="nak-card-name">5. Mrigashira</div>
+        <div class="nak-card-detail">Taurus 23°20'–Gemini 6°40' · Ruler: Mars · Deity: Soma (moon deity)</div>
+        <div class="nak-card-meaning">The deer's head. Themes of searching, curiosity, gentle sensitivity, and restless seeking. The deer searches the forest — this nakshatra is always looking for something more.</div>
+      </div>
+
+      <div class="nak-card" id="ardra">
+        <div class="nak-card-name">6. Ardra</div>
+        <div class="nak-card-detail">Gemini 6°40'–20° · Ruler: Rahu · Deity: Rudra (storm god, fierce Shiva)</div>
+        <div class="nak-card-meaning">The moist one / the teardrop. Themes of storms, destruction followed by renewal, raw power, and emotional intensity. Associated with Sirius, the brightest star.</div>
+      </div>
+
+      <div class="nak-card" id="punarvasu">
+        <div class="nak-card-name">7. Punarvasu</div>
+        <div class="nak-card-detail">Gemini 20°–Cancer 3°20' · Ruler: Jupiter · Deity: Aditi (mother of the gods)</div>
+        <div class="nak-card-meaning">The return of light / the good again. Themes of renewal, optimism, return after difficulty, and nourishment. A nakshatra of recovery and good fortune.</div>
+      </div>
+
+      <div class="nak-card" id="pushya">
+        <div class="nak-card-name">8. Pushya</div>
+        <div class="nak-card-detail">Cancer 3°20'–16°40' · Ruler: Saturn · Deity: Brihaspati (priest of the gods / Jupiter)</div>
+        <div class="nak-card-meaning">The nourisher. Often considered the most auspicious nakshatra. Themes of nourishment, care, community, spiritual wisdom, and abundance. Steady and giving.</div>
+      </div>
+
+      <div class="nak-card" id="ashlesha">
+        <div class="nak-card-name">9. Ashlesha</div>
+        <div class="nak-card-detail">Cancer 16°40'–30° · Ruler: Mercury · Deity: Nagas (serpent deities)</div>
+        <div class="nak-card-meaning">The entwiner. Themes of serpent wisdom, kundalini energy, hidden knowledge, psychological depth, and intensity. Can be clinging or transformative.</div>
+      </div>
+
+      <div class="nak-card" id="magha">
+        <div class="nak-card-name">10. Magha</div>
+        <div class="nak-card-detail">Leo 0°–13°20' · Ruler: Ketu · Deity: Pitrs (ancestral spirits)</div>
+        <div class="nak-card-meaning">The great one / the throne. Themes of ancestry, royal dignity, pride, leadership, and connection to lineage. The soul of the ancestors resides here.</div>
+      </div>
+
+      <div class="nak-card" id="purva-phalguni">
+        <div class="nak-card-name">11. Purva Phalguni</div>
+        <div class="nak-card-detail">Leo 13°20'–26°40' · Ruler: Venus · Deity: Bhaga (god of fortune and pleasure)</div>
+        <div class="nak-card-meaning">The former reddish one / the fruit of the tree. Themes of pleasure, creativity, rest, romance, and enjoyment of life's gifts. Prosperous and indulgent.</div>
+      </div>
+
+      <div class="nak-card" id="uttara-phalguni">
+        <div class="nak-card-name">12. Uttara Phalguni</div>
+        <div class="nak-card-detail">Leo 26°40'–Virgo 10° · Ruler: Sun · Deity: Aryaman (patron of contracts and friendship)</div>
+        <div class="nak-card-meaning">The latter reddish one. Themes of commitment, marriage, social contracts, patronage, and duty to others. More serious than its predecessor — pleasure grounded in obligation.</div>
+      </div>
+
+      <div class="nak-card" id="hasta">
+        <div class="nak-card-name">13. Hasta</div>
+        <div class="nak-card-detail">Virgo 10°–23°20' · Ruler: Moon · Deity: Savitar (sun god of skill and craft)</div>
+        <div class="nak-card-meaning">The hand. Themes of dexterity, skill, craft, humor, and cleverness. People with strong Hasta placements are often good with their hands and quick-witted.</div>
+      </div>
+
+      <div class="nak-card" id="chitra">
+        <div class="nak-card-name">14. Chitra</div>
+        <div class="nak-card-detail">Virgo 23°20'–Libra 6°40' · Ruler: Mars · Deity: Vishvakarma (divine architect)</div>
+        <div class="nak-card-meaning">The brilliant / the jewel (star Spica). Themes of beauty, artistry, architecture, and the drive to create something dazzling. The star Spica is one of the brightest in the sky.</div>
+      </div>
+
+      <div class="nak-card" id="swati">
+        <div class="nak-card-name">15. Swati</div>
+        <div class="nak-card-detail">Libra 6°40'–20° · Ruler: Rahu · Deity: Vayu (wind god)</div>
+        <div class="nak-card-meaning">The independent one / the sword (star Arcturus). Themes of independence, freedom, flexibility, and trade. Like a young plant in the wind — resilient but needing room.</div>
+      </div>
+
+      <div class="nak-card" id="vishakha">
+        <div class="nak-card-name">16. Vishakha</div>
+        <div class="nak-card-detail">Libra 20°–Scorpio 3°20' · Ruler: Jupiter · Deities: Indra and Agni</div>
+        <div class="nak-card-meaning">The forked / the goal-oriented. Themes of ambition, determination, duality, and achievement. Associated with the Y-fork — someone standing at a crossroads who knows exactly where they are going.</div>
+      </div>
+
+      <div class="nak-card" id="anuradha">
+        <div class="nak-card-name">17. Anuradha</div>
+        <div class="nak-card-detail">Scorpio 3°20'–16°40' · Ruler: Saturn · Deity: Mitra (god of friendship and contracts)</div>
+        <div class="nak-card-meaning">The follower of Radha / the star of success. Themes of friendship, devotion, organization, and success through cooperation. Deep loyalty and the ability to work with others.</div>
+      </div>
+
+      <div class="nak-card" id="jyeshtha">
+        <div class="nak-card-name">18. Jyeshtha</div>
+        <div class="nak-card-detail">Scorpio 16°40'–30° · Ruler: Mercury · Deity: Indra (king of the gods)</div>
+        <div class="nak-card-meaning">The eldest / the chief (star Antares). Themes of seniority, protection, responsibility, and power. The king who has earned their position through experience.</div>
+      </div>
+
+      <div class="nak-card" id="mula">
+        <div class="nak-card-name">19. Mula</div>
+        <div class="nak-card-detail">Sagittarius 0°–13°20' · Ruler: Ketu · Deity: Nirriti (goddess of dissolution)</div>
+        <div class="nak-card-meaning">The root. Themes of getting to the root of things, research, dissolution, and transformation. Associated with uprooting — painful but necessary for growth.</div>
+      </div>
+
+      <div class="nak-card" id="purva-ashadha">
+        <div class="nak-card-name">20. Purva Ashadha</div>
+        <div class="nak-card-detail">Sagittarius 13°20'–26°40' · Ruler: Venus · Deity: Apas (water deities)</div>
+        <div class="nak-card-meaning">The undefeated (early). Themes of invincibility, purification, and early victory. Like water — persistent, cleansing, and impossible to stop permanently.</div>
+      </div>
+
+      <div class="nak-card" id="uttara-ashadha">
+        <div class="nak-card-name">21. Uttara Ashadha</div>
+        <div class="nak-card-detail">Sagittarius 26°40'–Capricorn 10° · Ruler: Sun · Deity: Vishvadevas (universal gods)</div>
+        <div class="nak-card-meaning">The undefeated (later). Themes of lasting victory, righteousness, and final triumph. Where Purva Ashadha wins quickly, Uttara Ashadha wins for keeps.</div>
+      </div>
+
+      <div class="nak-card" id="shravana">
+        <div class="nak-card-name">22. Shravana</div>
+        <div class="nak-card-detail">Capricorn 10°–23°20' · Ruler: Moon · Deity: Vishnu (the preserver)</div>
+        <div class="nak-card-meaning">The listener (the star Altair). Themes of learning, listening, connection across distances, and preservation. Associated with the three footsteps of Vishnu spanning the universe.</div>
+      </div>
+
+      <div class="nak-card" id="dhanishtha">
+        <div class="nak-card-name">23. Dhanishtha</div>
+        <div class="nak-card-detail">Capricorn 23°20'–Aquarius 6°40' · Ruler: Mars · Deity: Ashta Vasus (eight elemental gods)</div>
+        <div class="nak-card-meaning">The wealthiest / the drum. Themes of abundance, music, rhythm, and fame. A nakshatra of gifts given freely and received openly.</div>
+      </div>
+
+      <div class="nak-card" id="shatabhisha">
+        <div class="nak-card-name">24. Shatabhisha</div>
+        <div class="nak-card-detail">Aquarius 6°40'–20° · Ruler: Rahu · Deity: Varuna (god of cosmic order and healing)</div>
+        <div class="nak-card-meaning">The hundred healers / the hundred stars. Themes of healing, mysticism, solitude, and hidden knowledge. The healer who works alone, with secret remedies.</div>
+      </div>
+
+      <div class="nak-card" id="purva-bhadrapada">
+        <div class="nak-card-name">25. Purva Bhadrapada</div>
+        <div class="nak-card-detail">Aquarius 20°–Pisces 3°20' · Ruler: Jupiter · Deity: Aja Ekapada (one-footed serpent)</div>
+        <div class="nak-card-meaning">The former lucky feet. Themes of intense energy, transformation, two-sided nature, and burning intensity. The fire before the storm.</div>
+      </div>
+
+      <div class="nak-card" id="uttara-bhadrapada">
+        <div class="nak-card-name">26. Uttara Bhadrapada</div>
+        <div class="nak-card-detail">Pisces 3°20'–16°40' · Ruler: Saturn · Deity: Ahir Budhnya (serpent of the deep)</div>
+        <div class="nak-card-meaning">The latter lucky feet. Themes of depth, wisdom, rain, and serpent-like patience. Deep waters that nourish — a nakshatra of accumulated spiritual wisdom.</div>
+      </div>
+
+      <div class="nak-card" id="revati">
+        <div class="nak-card-name">27. Revati</div>
+        <div class="nak-card-detail">Pisces 16°40'–30° · Ruler: Mercury · Deity: Pushan (nourishing sun, guide of souls)</div>
+        <div class="nak-card-meaning">The wealthy / the guide. The final nakshatra — themes of completion, safe passage, protection of travelers, and the end of cycles. The shepherd who guides souls home.</div>
+      </div>
+
+    </div><!-- /nakshatra-grid -->
+
+
+    <!-- ═══════════════════════════════ PLANETS & STRENGTH ═══════════════════════════════ -->
+    <h2 class="section-heading" id="az-planets">Planets &amp; planetary strength</h2>
+
+    <div class="entry" id="graha">
+      <div class="entry-term">Graha <span class="transliteration">(GRAH-huh)</span></div>
+      <span class="entry-tag">Planets</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The Sanskrit word for planet, literally meaning "to seize" or "to grasp." Jyotish uses nine grahas: the seven visible planets of classical astronomy (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) plus the two lunar nodes, Rahu and Ketu. The grahas are understood as forces that "seize" or influence human experience — not just inert balls of rock and gas.</p>
+        <p><strong>History:</strong> Indian planetary astronomy was among the most sophisticated in the ancient world. Indian mathematicians and astronomers like Aryabhata (5th century CE) calculated planetary positions with remarkable accuracy. The graha system integrates both astronomical reality and symbolic/mythological meaning.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="rahu-ketu">
+      <div class="entry-term">Rahu &amp; Ketu</div>
+      <span class="entry-tag">Planets</span>
+      <div class="entry-body">
+        <p><strong>What they are:</strong> The north and south nodes of the Moon — the two points where the Moon's orbit crosses the ecliptic (the Sun's apparent path). They are always exactly opposite each other in the sky. Rahu is the north node; Ketu is the south node. They are not physical bodies but mathematically calculated points.</p>
+        <p><strong>What they mean:</strong> Rahu represents worldly desire, obsession, the future, and karmic hunger — what the soul is reaching toward in this life. Ketu represents release, past-life mastery, detachment, and spirituality — what the soul is letting go of. Together they describe the main axis of karmic growth in a chart.</p>
+        <p><strong>History:</strong> In Hindu mythology, Rahu and Ketu are the severed head and tail of the demon Svarbhanu, who was cut in two by Vishnu after stealing a sip of the nectar of immortality. They are blamed for eclipses (when they swallow the Sun or Moon) and are considered powerful, unconventional forces in any chart.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="shadbala">
+      <div class="entry-term">Shadbala <span class="transliteration">(SHAHD-buh-luh)</span></div>
+      <span class="entry-tag">Strength system</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The six-factor system for measuring a planet's total strength in a chart. <em>Shad</em> means six; <em>bala</em> means strength. Each of the six factors is calculated independently and then combined into a total score measured in <a href="#rupa">rupas</a>. A planet with a high Shadbala score is powerful and able to deliver its significations clearly; a weak planet struggles to manifest its positive qualities.</p>
+        <p><strong>History:</strong> Shadbala is described in classical Jyotish texts including the Brihat Parashara Hora Shastra, attributed to the sage Parashara (considered the father of Jyotish). It represents one of the most mathematically sophisticated approaches to planetary evaluation in any astrological tradition.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Sanskrit name</th>
+                <th>What it measures</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Positional strength</td>
+                <td>Sthana Bala</td>
+                <td>Strength from the planet's zodiac sign placement — is it in its own sign, exaltation, or an uncomfortable sign?</td>
+              </tr>
+              <tr>
+                <td>Directional strength</td>
+                <td>Dig Bala</td>
+                <td>Strength from the planet's house position — each planet has a "best" house where it is most directionally powerful.</td>
+              </tr>
+              <tr>
+                <td>Temporal strength</td>
+                <td>Kala Bala</td>
+                <td>Strength from the time of birth — day vs. night, season, the lunar month, the day of the week, and the hora (planetary hour).</td>
+              </tr>
+              <tr>
+                <td>Motional strength</td>
+                <td>Chesta Bala</td>
+                <td>Strength from the planet's speed and direction of movement — planets in direct motion, especially those moving quickly, score higher.</td>
+              </tr>
+              <tr>
+                <td>Natural strength</td>
+                <td>Naisargika Bala</td>
+                <td>A fixed, inherent strength assigned to each planet — the Sun is always strongest, Saturn always weakest in this factor regardless of chart position.</td>
+              </tr>
+              <tr>
+                <td>Aspectual strength</td>
+                <td>Drig Bala</td>
+                <td>Strength or weakness added by the aspects (glances) of other planets — a Jupiter aspect adds strength; a Saturn aspect can reduce it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry" id="ashtakavarga">
+      <div class="entry-term">Ashtakavarga <span class="transliteration">(ash-tuh-KAH-vur-guh)</span></div>
+      <span class="entry-tag">Strength system</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A system for measuring the receptivity of each sign (house) in a chart. The 7 traditional planets plus the Ascendant each cast votes — called <a href="#bindu">bindus</a> — for or against each of the 12 signs. The total bindus in each sign show how welcoming or hostile that sign is for planets transiting through it.</p>
+        <p><strong>Interpreting the scores:</strong> A sign with <strong>30 or more bindus</strong> is considered strong — planets transiting it tend to give good results. A sign with <strong>below 25 bindus</strong> is considered weak — transits through it may be difficult or unproductive. Scores between 25–29 are average.</p>
+        <p><strong>History:</strong> <em>Ashta</em> means eight (seven planets + the ascendant); <em>varga</em> means category or division. The system comes from the Brihat Parashara Hora Shastra. It is primarily a predictive tool — astrologers use it to judge when transiting planets will give good or bad results based on which sign they are moving through.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="bindu">
+      <div class="entry-term">Bindu <span class="transliteration">(BIN-doo)</span></div>
+      <span class="entry-tag">Measurement</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A "point" or vote in the Ashtakavarga system. Each planet casts bindus (positive votes) or no-votes into signs based on its relationship to those signs. The count of bindus in a sign indicates how favorable that sign's energy is for receiving a planet in transit.</p>
+        <p>The word <em>bindu</em> in Sanskrit means "drop" or "point" — the same word is used in art for the dot above certain letters, in yoga for the sacred dot of consciousness, and in sacred geometry for the center point of a mandala.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="uccha-neecha">
+      <div class="entry-term">Uccha &amp; Neecha — Exaltation &amp; Debilitation</div>
+      <span class="entry-tag">Sign dignity</span>
+      <div class="entry-body">
+        <p><strong>Uccha</strong> (OOH-chuh) means "high" — a planet in its exaltation sign is at its peak dignity, expressing its most positive qualities. For example, Jupiter is exalted in Cancer; the Moon is exalted in Taurus.</p>
+        <p><strong>Neecha</strong> (KNEE-chuh) means "low" — a planet in debilitation is in the sign directly opposite its exaltation, where it functions least comfortably. Debilitated planets often indicate challenges in the areas that planet rules, though they can still produce results, especially if other factors in the chart support them.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="swakshetra">
+      <div class="entry-term">Swakshetra — Own Sign</div>
+      <span class="entry-tag">Sign dignity</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> When a planet is placed in the sign it rules — its home sign. <em>Swa</em> means "own" and <em>kshetra</em> means "field" or "sign." A planet in swakshetra is comfortable and relatively strong, like being at home — it can act naturally and express its qualities without impediment.</p>
+        <p>Each planet rules one or two signs: the Sun rules Leo, the Moon rules Cancer, Mars rules Aries and Scorpio, Mercury rules Gemini and Virgo, Jupiter rules Sagittarius and Pisces, Venus rules Taurus and Libra, Saturn rules Capricorn and Aquarius. Rahu and Ketu do not have traditional rulerships in classical Jyotish.</p>
+      </div>
+    </div>
+
+
+    <div class="entry" id="moolatrikona">
+      <div class="entry-term">Moolatrikona — Root Sign <span class="transliteration">(MOO-luh-TRI-ko-nuh)</span></div>
+      <span class="entry-tag">Sign dignity</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A set stretch of degrees, usually inside one of the planet's own signs, where it works most reliably. <em>Moola</em> means "root" and <em>trikona</em> means "trine," so this site calls it the <strong>root sign</strong>. In strength it ranks just below exaltation and just above own sign.</p>
+        <p>For example, the Sun's moolatrikona is the first 20 degrees of Leo,.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="combust">
+      <div class="entry-term">Combust — Asta <span class="transliteration">(AHS-tuh)</span></div>
+      <span class="entry-tag">Planet condition</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A planet sitting so close to the Sun that the Sun's light drowns it out. Each planet has its own distance at which this happens. A combust planet tends to work through your sense of self and identity rather than on its own terms.</p>
+        <p><em>Asta</em> means "set," as in a star setting below the horizon.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="ishta-kashta">
+      <div class="entry-term">Ishta &amp; Kashta — Ease &amp; Challenge Scores <span class="transliteration">(ISH-tuh, KAHSH-tuh)</span></div>
+      <span class="entry-tag">Strength system</span>
+      <div class="entry-body">
+        <p><strong>What they are:</strong> Two scores, each from 0 to 60, that show how much a planet tends to bring ease (<em>ishta</em>, "desired") and how much it tends to bring challenge (<em>kashta</em>, "hardship"). They are worked out from the planet's strength and its position.</p>
+        <p><strong>On this site:</strong> The strengthening card on each planet compares the two. When a planet is strong by sign but its challenge score is higher, the card says so, because the sign alone doesn't tell the whole story. Rahu and Ketu have no scores.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="bhava-lord">
+      <div class="entry-term">House Lord — Bhavesha <span class="transliteration">(bha-VAY-shuh)</span></div>
+      <span class="entry-tag">Chart structure</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The planet that rules the sign on a house. With whole-sign houses, each house is one sign, so its lord is that sign's ruler. Where the lord sits and how strong it is shows how that area of life tends to go. The lord of the 1st house is the <strong>chart ruler</strong>.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="yogakaraka">
+      <div class="entry-term">Yogakaraka <span class="transliteration">(YO-guh-KAH-ruh-kuh)</span></div>
+      <span class="entry-tag">Planet role</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A planet that rules both a house of action (the 4th, 7th or 10th, called <em>kendras</em>) and a house of luck (the 5th or 9th, called <em>trikonas</em>). Holding both roles makes it the most helpful planet in the chart. Not every chart has one. Which planet it is depends on the rising sign: Saturn for Taurus and Libra rising, Mars for Cancer and Leo rising, Venus for Capricorn and Aquarius rising.</p>
+        <p><em>Yoga</em> means "union" and <em>karaka</em> means "one who brings about."</p>
+      </div>
+    </div>
+
+    <div class="entry" id="maraka">
+      <div class="entry-term">Maraka <span class="transliteration">(MAH-ruh-kuh)</span></div>
+      <span class="entry-tag">Planet role</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A traditional label for the planets that rule the 2nd and 7th houses. Classical texts linked these houses to the end of life, so the word is often translated as "killer," which sounds far worse than it is.</p>
+        <p><strong>How to read it:</strong> Most astrologers today read a maraka as a planet whose periods bring big life changes, such as moves, endings and new beginnings, rather than danger. On its own, a maraka planet says nothing about health or lifespan. It is one minor label among many, and every chart has one.</p>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════ SIGNS & MODALITIES ═══════════════════════════════ -->
+    <h2 class="section-heading" id="signs">Signs &amp; modalities</h2>
+
+    <div class="entry" id="modalities">
+      <div class="entry-term">Modalities — Cardinal, Fixed, Mutable</div>
+      <span class="entry-tag">Sign quality</span>
+      <div class="entry-body">
+        <p><strong>What they are:</strong> A way of categorizing the 12 signs by their mode of action — how they approach change, projects, and life. Each modality contains four signs, one from each element.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Modality</th><th>Sanskrit name</th><th>Signs</th><th>Character</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cardinal / Movable</td>
+                <td>Chara</td>
+                <td>Aries, Cancer, Libra, Capricorn</td>
+                <td>Initiating, action-oriented, good at starting things, restless, seeks change</td>
+              </tr>
+              <tr>
+                <td>Fixed</td>
+                <td>Sthira</td>
+                <td>Taurus, Leo, Scorpio, Aquarius</td>
+                <td>Stable, persistent, determined, resistant to change, builds and maintains</td>
+              </tr>
+              <tr>
+                <td>Mutable / Dual</td>
+                <td>Dwisvabhava</td>
+                <td>Gemini, Virgo, Sagittarius, Pisces</td>
+                <td>Adaptable, versatile, transitional, blends qualities, connects different modes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px;"><strong>On this site:</strong> Kara and Sebastian have Aquarius ascendants (fixed), Nico and Andrew have Taurus ascendants (fixed), and Thor has a Virgo ascendant (mutable).</p>
+      </div>
+    </div>
+
+    <div class="entry" id="elements">
+      <div class="entry-term">Elements — Fire, Earth, Air, Water</div>
+      <span class="entry-tag">Sign quality</span>
+      <div class="entry-body">
+        <p>The 12 signs are also grouped into four elements (<em>tattvas</em>), each containing three signs:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Element</th><th>Sanskrit</th><th>Signs</th><th>Qualities</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Fire</td><td>Agni</td><td>Aries, Leo, Sagittarius</td><td>Energy, inspiration, courage, enthusiasm</td></tr>
+              <tr><td>Earth</td><td>Prithvi</td><td>Taurus, Virgo, Capricorn</td><td>Practicality, stability, material focus, groundedness</td></tr>
+              <tr><td>Air</td><td>Vayu</td><td>Gemini, Libra, Aquarius</td><td>Intellect, communication, social connection, ideas</td></tr>
+              <tr><td>Water</td><td>Jala</td><td>Cancer, Scorpio, Pisces</td><td>Emotion, intuition, sensitivity, depth</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry" id="trines">
+      <div class="entry-term">Trikonas — Trines</div>
+      <span class="entry-tag">House grouping</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The 1st, 5th, and 9th houses form a trine group called a <em>trikona</em>. These are considered the most auspicious houses in the chart — the 1st house represents the self, the 5th represents creativity and past-life merit (<em>purva punya</em>), and the 9th represents dharma and fortune.</p>
+        <p>Planets in or ruling trikonas generally bring good results. Planets that rule both a trikona and a <em>kendra</em> (angular house: 1st, 4th, 7th, 10th) are called <strong>raja yoga karakas</strong> — kings among planets — because they can generate significant success and recognition.</p>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════ TIMING SYSTEMS ═══════════════════════════════ -->
+    <h2 class="section-heading" id="az-timing">Timing systems</h2>
+
+    <div class="entry" id="dasha">
+      <div class="entry-term">Dasha <span class="transliteration">(DAH-shuh)</span></div>
+      <span class="entry-tag">Timing</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A planetary period system — one of Jyotish's most powerful predictive tools. The most common system is <strong>Vimshottari Dasha</strong>, which divides life into a 120-year cycle of planetary rulership. Each planet rules a period of years (the Sun rules 6 years, the Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17, Ketu 7, Venus 20). The period you're in at birth is determined by your birth nakshatra.</p>
+        <p><strong>History:</strong> The word <em>dasha</em> means "state" or "condition" — you are said to be in the "condition of" whichever planet rules your current period. The Vimshottari system totals 120 years because that was considered the maximum human lifespan. Within each main period (mahadasha), there are sub-periods (antardashas) of each planet, allowing very fine-grained timing.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="ashtakoota">
+      <div class="entry-term">Ashtakoota <span class="transliteration">(ush-tuh-KOO-tuh)</span></div>
+      <span class="entry-tag">Compatibility</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The traditional Vedic method for matching two people. It runs eight checks (<em>koota</em> means "part" or "peak") on the two Moon signs and birth stars, worth 1 to 8 points each, for a total out of 36. Eighteen is the usual pass mark, and above 24 counts as a good match.</p>
+        <p><strong>History:</strong> Ashtakoota matching has been used for arranged marriages in India for centuries and is still common today. It looks only at the Moons, so many astrologers also compare the full charts before drawing conclusions.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="drishti">
+      <div class="entry-term">Drishti — Aspect <span class="transliteration">(DRISH-tee)</span></div>
+      <span class="entry-tag">Chart structure</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> A planet's influence on a house it doesn't sit in. <em>Drishti</em> means "sight," so an aspect is a planet looking at another part of your chart. Every planet looks at the house directly opposite it, the 7th house counted from where it sits.</p>
+        <p>Three planets have extra aspects. Mars also looks at the 4th and 8th houses from itself, Jupiter at the 5th and 9th, and Saturn at the 3rd and 10th. A house with no planets in it can still be busy if strong planets are looking at it.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="transit">
+      <div class="entry-term">Gochar — Transit <span class="transliteration">(GO-chur)</span></div>
+      <span class="entry-tag">Timing</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The current movement of planets through the zodiac as they pass over the positions in your birth chart. <em>Gochar</em> means "movement of the cow" — the planets are like cows moving through the fields of the zodiac, and their effects depend on which sign they are currently in and how that relates to your natal chart.</p>
+        <p>Jyotish typically evaluates transits primarily against the <strong>natal Moon sign</strong> rather than the Ascendant, unlike Western astrology. The combination of dasha period and current gochar gives astrologers a layered picture of what life themes are active at any given time.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="yoga">
+      <div class="entry-term">Yoga (planetary) <span class="transliteration">(YO-guh)</span></div>
+      <span class="entry-tag">Chart pattern</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> In Jyotish, a yoga is a specific combination or configuration of planets in a chart that produces a particular outcome. There are hundreds of named yogas. Some are auspicious (Raja Yoga — royal combination, indicating status and success), some challenging (Kemadruma Yoga — the Moon with no planets adjacent, indicating loneliness), and many are neutral or technical.</p>
+        <p><strong>Important:</strong> This is different from the physical/spiritual practice of yoga. In Sanskrit, <em>yoga</em> means "union" or "combination" — so a planetary yoga is simply a union of planets in a particular way.</p>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════ PANCHANGA ═══════════════════════════════ -->
+    <h2 class="section-heading" id="az-almanac">Panchanga — the Vedic almanac</h2>
+
+    <div class="entry" id="panchanga">
+      <div class="entry-term">Panchanga <span class="transliteration">(pahn-CHAHNG-guh)</span></div>
+      <span class="entry-tag">Almanac</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The traditional Vedic almanac used daily for auspicious timing, ritual, and understanding the quality of any given day. <em>Pancha</em> means five; <em>anga</em> means limb — the Panchanga has five elements that together describe the "body" of time for a given day.</p>
+        <p><strong>History:</strong> The Panchanga is still published annually in India and consulted for everything from weddings and business openings to travel and medical procedures. It is the bridge between the astronomical and the auspicious — raw celestial data translated into practical guidance.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Element</th><th>Sanskrit</th><th>What it is</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lunar day</td>
+                <td>Tithi</td>
+                <td>The phase of the moon — one of 30 tithis in a lunar month (15 waxing, 15 waning). Each tithi has its own quality and traditional uses.</td>
+              </tr>
+              <tr>
+                <td>Day of week</td>
+                <td>Vara</td>
+                <td>Each day is ruled by a planet: Sunday (Sun), Monday (Moon), Tuesday (Mars), Wednesday (Mercury), Thursday (Jupiter), Friday (Venus), Saturday (Saturn).</td>
+              </tr>
+              <tr>
+                <td>Lunar mansion</td>
+                <td>Nakshatra</td>
+                <td>Which of the 27 nakshatras the Moon is currently transiting — gives the "flavor" of the day.</td>
+              </tr>
+              <tr>
+                <td>Sun-Moon angle</td>
+                <td>Yoga</td>
+                <td>One of 27 astronomical combinations produced by adding the Sun's and Moon's longitudes — each has a name and auspiciousness level.</td>
+              </tr>
+              <tr>
+                <td>Half-day period</td>
+                <td>Karana</td>
+                <td>Half of a tithi — 11 named karanas that cycle through the month, each governing roughly 6-hour periods and their traditional uses.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry" id="tithi">
+      <div class="entry-term">Tithi <span class="transliteration">(TIT-hee)</span></div>
+      <span class="entry-tag">Almanac</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The lunar day — one of 30 phases of the moon in a lunar month. A tithi is not a solar day (24 hours) but an angular measurement: each tithi spans 12 degrees of separation between the Sun and Moon. Because the moon moves faster or slower at different times, tithis vary in length and can sometimes be two solar days long or skip entirely.</p>
+        <p>The most important tithis are Amavasya (new moon, tithi 30/0) and Purnima (full moon, tithi 15) — these are widely observed in Hindu practice for rituals, fasting, and ancestral offerings.</p>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════ MEASUREMENT ═══════════════════════════════ -->
+    <h2 class="section-heading" id="measurement">Units &amp; measurement</h2>
+
+    <div class="entry" id="rupa">
+      <div class="entry-term">Rupa <span class="transliteration">(ROO-puh)</span></div>
+      <span class="entry-tag">Unit</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> The unit of measurement used for Shadbala planet strength scores. A rupa literally means "form" or "image" in Sanskrit. One rupa equals 60 shashtiamsas (sixtieths). This site shows planet strength in points, which are virupas (sixtieths of a rupa), so 403 points is about 6.7 rupas. The higher the number, the stronger the planet.</p>
+        <p><strong>Minimum strength thresholds:</strong> Classical texts give required strengths for each planet. The Sun needs at least 6.5 rupas, the Moon 6.0, Mars 5.0, Mercury 7.0, Jupiter 6.5, Venus 5.5, and Saturn 5.0 to be considered adequately strong.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="degree">
+      <div class="entry-term">Degree — Amsha</div>
+      <span class="entry-tag">Unit</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> Planetary positions in Jyotish are measured in degrees, minutes, and seconds within a sign, exactly as in Western astronomy. A sign spans 30 degrees. A planet at "Taurus 15°" is halfway through Taurus. Degrees are sometimes called <em>amsha</em> in Sanskrit (meaning "portion"), though that word also refers to divisional charts.</p>
+        <p>Precise degrees matter enormously in Jyotish — a planet at 29° of a sign vs. 1° of the next sign can be in different nakshatras, have different dignity, and behave quite differently.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="divisional-charts">
+      <div class="entry-term">Varga — Divisional Charts <span class="transliteration">(VUR-guh)</span></div>
+      <span class="entry-tag">Chart type</span>
+      <div class="entry-body">
+        <p><strong>What it is:</strong> Subdivisions of the zodiac used to examine specific life areas in greater detail. The main chart (showing planets in their actual sign positions) is called the Rashi chart or D-1. Dividing each sign into smaller portions produces additional charts — the D-9 (Navamsha, dividing each sign into ninths) is the most important secondary chart and reveals the soul's deeper nature and marriage. The D-2 (Hora) shows wealth; the D-10 (Dashamsha) shows career.</p>
+        <p><em>Varga</em> means "category" or "division" in Sanskrit.</p>
+      </div>
+    </div>
+
+    </section>
+
+    <footer class="page-footer">
+      Vedic Birth Chart · Vedic astrology explained in plain English · <a href="index.html">Back to charts</a>
+    </footer>
+  </div><!-- /wrap -->
+<script>
+(function () {
+  // Tabs are links, so every guide and every glossary term has a shareable URL.
+  // A hash can name a tab (#timing) or anything inside one (#transit, #energy-low):
+  // the tab holding it opens and the page scrolls to it.
+  var panels = [].slice.call(document.querySelectorAll(".learn-panel"));
+  var tabs = [].slice.call(document.querySelectorAll(".learn-tab"));
+  var lastTarget = null;
+
+  function show(panel) {
+    panels.forEach(function (p) { p.hidden = p !== panel; });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("aria-controls") === panel.id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+  }
+  function route(scroll) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id ? document.getElementById(id) : null;
+    var panel = target && (target.classList.contains("learn-panel") ? target : target.closest(".learn-panel"));
+    if (!panel) { panel = panels[0]; target = null; }
+    show(panel);
+    if (lastTarget) lastTarget.classList.remove("is-target");
+    lastTarget = null;
+    if (target && target !== panel) {
+      target.classList.add("is-target"); lastTarget = target;
+      target.scrollIntoView({ block: "start" });
+    } else if (scroll) {
+      var nav = document.querySelector(".learn-tabs");
+      if (nav.getBoundingClientRect().top < 0) window.scrollTo(0, nav.offsetTop);
+    } else {
+      // Opening a tab by URL starts at the top, not at the panel's own anchor
+      window.scrollTo(0, 0);
+    }
+    var active = document.getElementById("t-" + panel.id);
+    var strip = active && active.parentNode;
+    if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.offsetWidth / 2;
+  }
+  // Tab clicks switch without jumping to the panel's own anchor
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      history.pushState(null, "", t.getAttribute("href"));
+      route(true);
+    });
+  });
+  // Arrow keys move between tabs
+  document.querySelector(".learn-tabs").addEventListener("keydown", function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    e.preventDefault();
+    var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); next.click();
+  });
+  window.addEventListener("hashchange", function () { route(false); });
+  window.addEventListener("popstate", function () { route(false); });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  route(false);
+  // The browser jumps to a #panel anchor after load; undo that so a tab URL opens at the top
+  window.addEventListener("load", function () { setTimeout(function () { route(false); }, 0); });
+})();
+</script>
+</body>
+</html>

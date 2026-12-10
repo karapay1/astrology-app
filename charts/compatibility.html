@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chart compatibility · Vedic Birth Chart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Geist:wght@300;400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Foreground */
+      --color-foreground-faint:         #6A6862;  /* 4.52:1 on background-subtle */
+      --color-foreground-subtle:        #6F4925;
+      --color-foreground-default:       #663100;
+      --color-foreground-intense:       #411F00;
+      --color-foreground-brand-default: #812781;
+      --color-foreground-brand-subtle:  #0774D6;
+      --color-foreground-inverse:       #F2EFEA;
+
+      /* Background */
+      --color-background-default:       #F2EFEA;
+      --color-background-subtle:        #EBE7E0;
+      --color-background-intense:       #D2CDC5;
+      --color-background-brand-subtle:  #FFCC02;
+      --color-background-brand-default: #B2C656;
+      --color-background-brand-intense: #FF3303;
+
+      /* Border */
+      --color-border-default:           #D2CDC5;
+      --color-border-intense:           #706E68;
+
+      /* Legacy aliases — keeps existing JS-referenced classes working */
+      --bg:        var(--color-background-default);
+      --bg-elev:   var(--color-background-subtle);
+      --bg-elev-2: var(--color-background-intense);
+      --stroke:    var(--color-border-default);
+      --stroke-soft: var(--color-border-default);
+      --text:      var(--color-foreground-intense);
+      --text-2:    var(--color-foreground-default);
+      --text-3:    var(--color-foreground-faint);
+      --accent:    var(--color-foreground-intense);
+      --good:      #2D6A4F;
+      --warn:      #8B5E2A;
+      --danger:    #8B3A34;
+      --info:      #0774D6;
+      --maxw: 1080px;
+
+      --font-display: "Bricolage Grotesque", Helvetica, Arial, sans-serif;
+      --font-base: "Geist", Helvetica, Arial, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-symbols: "Apple Symbols", "Symbols", sans-serif;
+
+      /* Font weights */
+      --text-weight-lt: 300;
+      --text-weight-reg: 400;
+      --text-weight-med: 500;
+      --text-weight-semi: 600;
+      --text-weight-bold: 700;
+      --text-weight-xbold: 800;
+
+      /* Line heights */
+      --text-line-height-compressed: 1.1;
+      --text-line-height-tight: 1.25;
+      --text-line-height-normal: 1.5;
+      --text-line-height-relaxed: 1.625;
+
+      /* Letter spacing */
+      --text-letter-spacing-tight: -0.008em;
+      --text-letter-spacing-cozy: -0.006em;
+      --text-letter-spacing-normal: -0.004em;
+
+      /* Spacing scale */
+      --spacing-1: 0.25rem;   /* 4px */
+      --spacing-2: 0.5rem;    /* 8px */
+      --spacing-3: 0.75rem;   /* 12px */
+      --spacing-4: 1rem;      /* 16px */
+      --spacing-5: 1.25rem;   /* 20px */
+      --spacing-6: 1.5rem;    /* 24px */
+      --spacing-7: 2rem;      /* 32px */
+      --spacing-8: 2.5rem;    /* 40px */
+      --spacing-9: 3rem;      /* 48px */
+      --spacing-12: 5rem;     /* 80px */
+
+      /* Border radius */
+      --border-radius-sm: 0.125rem;  /* 2px */
+
+      /* Type scale */
+      --text-size-3xs: 0.625rem;   /* 10px */
+      --text-size-xxs: 0.75rem;    /* 12px */
+      --text-size-xs: 0.875rem;    /* 14px */
+      --text-size-sm: 1rem;        /* 16px */
+      --text-size-md: 1.25rem;     /* 20px */
+      --text-size-lg: 1.5rem;      /* 24px */
+      --text-size-xl: 1.75rem;     /* 28px */
+      --text-size-2xl: 2.5rem;     /* 40px */
+    }
+    /* Breakpoint convention: 1080px (two-col → one-col) and 768px (smallest) — same as index.html.
+       Custom properties can't be used inside @media, so these are literal px. */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-base);
+      font-weight: var(--text-weight-reg);
+      line-height: var(--text-line-height-relaxed);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 0 var(--spacing-12); }
+    @media (max-width: 1080px) { .wrap { padding-left: var(--spacing-6); padding-right: var(--spacing-6); } }
+    /* Focus rings — keyboard only (html.kbd set by script) */
+    :focus { outline: none; }
+    html.kbd :focus-visible { outline: 2px solid var(--color-foreground-intense); outline-offset: 2px; }
+
+    /* ─── SITE HEADER (matches index.html) ─── */
+    .site-header {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4);
+      padding: var(--spacing-9) 0 var(--spacing-6);
+      border-bottom: 1px solid var(--color-border-default);
+      margin-bottom: var(--spacing-8);
+    }
+    @media (max-width: 768px) { .site-header { padding-top: 28px; } }
+    .site-logo {
+      font-family: var(--font-serif); font-size: 1.5rem;   /* 24px · matches index.html --text-size-lg */
+      font-weight: var(--text-weight-reg); line-height: var(--text-line-height-compressed);
+      color: var(--color-foreground-intense); text-decoration: none;
+    }
+    .site-logo:hover { text-decoration: none; }
+    .back { font-family: var(--font-base); font-size: var(--text-size-xs); font-weight: var(--text-weight-med);
+      color: var(--color-foreground-intense); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    h1 { font-family: var(--font-display); font-weight: var(--text-weight-xbold); letter-spacing: var(--text-letter-spacing-tight); font-size: var(--text-size-2xl); line-height: var(--text-line-height-tight); color: var(--color-foreground-intense); margin: 0; }
+    @media (max-width: 768px) { h1 { font-size: var(--text-size-xl); } }
+    h2 { font-family: var(--font-display); font-weight: var(--text-weight-xbold); font-size: var(--text-size-xl); line-height: var(--text-line-height-tight); color: var(--color-foreground-intense); margin: 0; }
+    h3 { font-family: var(--font-display); font-weight: var(--text-weight-med); font-size: var(--text-size-sm); line-height: var(--text-line-height-tight); color: var(--color-foreground-default); margin: 0 0 var(--spacing-2); }
+    p { margin: 0 0 var(--spacing-3); color: var(--color-foreground-default); font-weight: var(--text-weight-reg); }
+    .muted { color: var(--color-foreground-faint); font-size: var(--text-size-xs); }
+    .accent { color: var(--color-foreground-intense); }
+    a { color: var(--color-foreground-subtle); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .section-titles { display: flex; flex-direction: column; gap: var(--spacing-2); margin-bottom: var(--spacing-8); }
+    .section-titles .tab-sub { font-family: var(--font-base); font-weight: var(--text-weight-reg); font-size: var(--text-size-xs); line-height: 1.5; color: var(--color-foreground-faint); margin: 0; max-width: 720px; }
+
+    /* pickers */
+    .pickers {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: var(--spacing-4);
+      align-items: center;
+      margin-bottom: var(--spacing-8);
+    }
+    @media (max-width: 768px) { .pickers { grid-template-columns: 1fr; } .vs { display: none; } }
+    .picker-card {
+      background: var(--color-background-subtle);
+      border: 1px solid var(--color-border-default);
+      border-radius: 0;
+      padding: var(--spacing-6);
+    }
+    .picker-card label { display: block; font-family: var(--font-base); font-size: var(--text-size-xs); font-weight: var(--text-weight-semi); line-height: 1.5; color: var(--color-foreground-subtle); margin-bottom: var(--spacing-2); }
+    .picker-card select {
+      -webkit-appearance: none; appearance: none;
+      width: 100%;
+      background: var(--color-background-default) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' stroke='%23663100' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right var(--spacing-4) center;
+      color: var(--color-foreground-intense);
+      border: 1px solid var(--color-border-default);
+      border-radius: 0;
+      padding: var(--spacing-3) calc(var(--spacing-4) + 20px) var(--spacing-3) var(--spacing-4);
+      font-family: var(--font-display); font-weight: var(--text-weight-xbold);
+      font-size: var(--text-size-md); line-height: 1.1;
+      cursor: pointer;
+    }
+    .picker-card select:focus { border-color: var(--color-foreground-default); }
+    .vs { text-align: center; font-family: var(--font-display); font-weight: var(--text-weight-xbold); font-size: var(--text-size-lg); color: var(--color-foreground-faint); }
+
+    /* empty state */
+    #empty {
+      text-align: center;
+      padding: var(--spacing-12) var(--spacing-6);
+      color: var(--color-foreground-faint);
+    }
+    #empty .big { font-family: var(--font-symbols); font-size: var(--text-size-2xl); color: var(--color-foreground-subtle); margin-bottom: var(--spacing-3); }
+
+    /* section */
+    .section { margin-bottom: var(--spacing-9); }
+    .section-header {
+      display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2);
+      border-bottom: 1px solid var(--color-border-default);
+      padding-bottom: var(--spacing-3);
+      margin-bottom: var(--spacing-6);
+    }
+    .section-header h2 { margin: 0; }
+    .section-header h2 { letter-spacing: -0.32px; line-height: 1.1; }
+    .section-header .sub { font-family: var(--font-base); font-weight: var(--text-weight-reg); font-size: var(--text-size-xs); line-height: 1.5; color: var(--color-foreground-faint); }
+
+    /* summary banner */
+    .summary-banner {
+      background: var(--color-background-brand-default);
+      border-radius: 0;
+      padding: var(--spacing-7) var(--spacing-7);
+      margin-bottom: var(--spacing-8);
+    }
+    .summary-banner .headline { font-family: var(--font-display); font-size: var(--text-size-xl); font-weight: var(--text-weight-xbold); line-height: var(--text-line-height-tight); color: var(--color-foreground-intense); margin-bottom: var(--spacing-3); }
+    .summary-banner p { margin: 0; color: var(--color-foreground-default); font-size: var(--text-size-sm); line-height: 1.5; }
+
+    /* overlay grid */
+    .overlay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--spacing-4);
+    }
+    .overlay-card {
+      background: var(--color-background-default);
+      border: 1px solid var(--color-border-default);
+      border-radius: 0;
+      padding: var(--spacing-6);
+    }
+    .overlay-card .planet-label {
+      display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-2); margin-bottom: var(--spacing-3);
+    }
+    .overlay-card .pill {
+      font-family: var(--font-base); font-size: var(--text-size-xxs); font-weight: var(--text-weight-semi); padding: 2px 8px;
+      border-radius: var(--border-radius-sm);
+    }
+    .pill-a { background: var(--color-background-brand-default); color: var(--color-foreground-intense); }
+    .pill-b { background: var(--color-background-brand-subtle); color: var(--color-foreground-intense); }
+    .overlay-card .planet-name { font-family: var(--font-display); font-weight: var(--text-weight-xbold); font-size: var(--text-size-sm); color: var(--color-foreground-intense); }
+    .overlay-card .house-tag { font-family: var(--font-base); font-size: var(--text-size-xs); color: var(--color-foreground-faint); }
+    .overlay-card .reading { font-family: var(--font-base); font-size: var(--text-size-xs); color: var(--color-foreground-subtle); line-height: 1.5; }
+
+    /* aspect list */
+    .aspect-list { display: flex; flex-direction: column; gap: var(--spacing-3); }
+    .aspect-row {
+      background: var(--color-background-default);
+      border: 1px solid var(--color-border-default);
+      border-radius: 0;
+      padding: var(--spacing-4) var(--spacing-6);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--spacing-4);
+      align-items: start;
+    }
+    .aspect-badge {
+      width: 44px; height: 44px; border-radius: var(--border-radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-symbols); font-size: var(--text-size-md); flex-shrink: 0;
+      background: var(--color-background-default); border: 2px solid var(--color-border-default);
+    }
+    .aspect-conj { color: var(--good); border-color: var(--color-background-brand-default); }
+    .aspect-opp  { color: var(--danger); border-color: var(--color-background-brand-intense); }
+    .aspect-tri  { color: var(--good); border-color: var(--color-background-brand-default); }
+    .aspect-sq   { color: var(--warn); border-color: var(--warn); }
+    .aspect-sxt  { color: var(--info); border-color: var(--info); }
+    .aspect-row .bodies { font-family: var(--font-display); font-weight: var(--text-weight-semi); font-size: var(--text-size-sm); color: var(--color-foreground-intense); margin-bottom: var(--spacing-1); }
+    .aspect-row .reading { font-family: var(--font-base); font-size: var(--text-size-xs); color: var(--color-foreground-subtle); line-height: 1.5; }
+
+    /* nakshatra row */
+    .nak-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: var(--spacing-4);
+      align-items: center;
+      margin-bottom: var(--spacing-5);
+    }
+    @media (max-width: 768px) { .nak-row { grid-template-columns: 1fr; } .nak-arrow { display: none; } }
+    .nak-card {
+      background: var(--color-background-default);
+      border: 1px solid var(--color-border-default);
+      border-radius: 0;
+      padding: var(--spacing-6);
+    }
+    .nak-card .name { font-family: var(--font-display); font-size: var(--text-size-lg); font-weight: var(--text-weight-xbold); line-height: 1.1; color: var(--color-foreground-intense); margin-bottom: var(--spacing-1); }
+    .nak-card .detail { font-family: var(--font-base); font-size: var(--text-size-xs); color: var(--color-foreground-faint); margin-bottom: var(--spacing-3); }
+    .nak-card .desc { font-family: var(--font-base); font-size: var(--text-size-xs); color: var(--color-foreground-subtle); line-height: 1.5; }
+    .nak-arrow { text-align: center; font-family: var(--font-display); font-size: var(--text-size-lg); color: var(--color-foreground-faint); }
+    .nak-compat {
+      background: var(--color-background-subtle);
+      border: 1px solid var(--color-border-default);
+      border-radius: 0;
+      padding: var(--spacing-6);
+      margin-top: var(--spacing-3);
+    }
+    .nak-compat p { color: var(--color-foreground-subtle); font-size: var(--text-size-xs); line-height: 1.5; margin: 0; }
+
+    /* relationship picker */
+    .rel-picker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3); margin: calc(-1 * var(--spacing-4)) 0 var(--spacing-8); }
+    .rel-picker .rel-label { font-size: var(--text-size-xs); font-weight: var(--text-weight-semi); color: var(--color-foreground-subtle); }
+    .rel-picker .rel-opts { display: inline-flex; border: 1px solid var(--color-border-intense); }
+    .rel-picker button {
+      font-family: var(--font-base); font-size: var(--text-size-xs); font-weight: var(--text-weight-semi);
+      background: var(--color-background-default); color: var(--color-foreground-intense);
+      border: 0; border-left: 1px solid var(--color-border-intense); padding: var(--spacing-2) var(--spacing-4); cursor: pointer;
+    }
+    .rel-picker button:first-child { border-left: 0; }
+    .rel-picker button[aria-pressed="true"] { background: var(--color-foreground-intense); color: var(--color-foreground-inverse); }
+    .rel-picker .rel-hint { font-size: var(--text-size-xxs); color: var(--color-foreground-faint); }
+
+    /* pair story */
+    .summary-banner .story-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--spacing-3); margin-top: var(--spacing-3); }
+    @media (max-width: 768px) { .summary-banner .story-row { grid-template-columns: 1fr; gap: 0; } }
+    .summary-banner .story-k { font-size: var(--text-size-xs); font-weight: var(--text-weight-semi); color: var(--color-foreground-intense); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }
+    .summary-banner .element-line { margin-top: var(--spacing-4); font-size: var(--text-size-xs); }
+
+    /* score table */
+    .score-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--spacing-3); margin-bottom: var(--spacing-4); }
+    .score-total { font-family: var(--font-display); font-weight: var(--text-weight-xbold); font-size: var(--text-size-2xl); line-height: 1; color: var(--color-foreground-intense); }
+    .score-note { font-size: var(--text-size-xs); color: var(--color-foreground-subtle); }
+    .koota-list { display: flex; flex-direction: column; border-top: 1px solid var(--color-border-default); }
+    .koota-row { display: grid; grid-template-columns: 11rem 5.5rem 1fr; gap: var(--spacing-4); padding: var(--spacing-3) 0; border-bottom: 1px solid var(--color-border-default); align-items: start; }
+    @media (max-width: 768px) { .koota-row { grid-template-columns: 1fr auto; } .koota-row .koota-line { grid-column: 1 / -1; } }
+    .koota-name { font-family: var(--font-display); font-weight: var(--text-weight-semi); font-size: var(--text-size-sm); color: var(--color-foreground-intense); }
+    .koota-term { display: block; font-family: var(--font-base); font-weight: var(--text-weight-reg); font-size: var(--text-size-xxs); color: var(--color-foreground-faint); }
+    .koota-pts { font-weight: var(--text-weight-semi); font-size: var(--text-size-xs); color: var(--color-foreground-intense); }
+    .koota-bar { display: block; height: 4px; background: var(--color-background-intense); margin-top: 6px; }
+    .koota-bar > span { display: block; height: 100%; background: var(--good); }
+    .koota-line { font-size: var(--text-size-xs); color: var(--color-foreground-subtle); line-height: 1.5; }
+    .method-note { font-size: var(--text-size-xxs); color: var(--color-foreground-faint); margin-top: var(--spacing-4); max-width: 720px; }
+
+    /* chart links */
+    .link-list { display: flex; flex-direction: column; gap: var(--spacing-3); }
+    .link-item { background: var(--color-background-default); border: 1px solid var(--color-border-default); padding: var(--spacing-4) var(--spacing-6); font-size: var(--text-size-xs); color: var(--color-foreground-subtle); line-height: 1.5; }
+    .aspect-row .orb { font-family: var(--font-base); font-weight: var(--text-weight-reg); font-size: var(--text-size-xxs); color: var(--color-foreground-faint); margin-left: var(--spacing-2); }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="site-header">
+    <a class="site-logo" href="index.html">Vedic Birth Chart</a>
+    <a class="back" href="index.html">← Back to charts</a>
+  </div>
+
+  <div class="section-titles">
+    <h1>Chart compatibility</h1>
+    <p class="tab-sub">
+      Pick two people and the kind of relationship. The page scores the match from
+      the two Moons, the way Vedic astrology does, then shows the closest planet
+      contacts between the charts and where each person lands in the other's life.
+    </p>
+  </div>
+
+  <div class="pickers">
+    <div class="picker-card">
+      <label for="selA">Person A</label>
+      <select id="selA"><option value="">Choose a person</option></select>
+    </div>
+    <div class="vs">×</div>
+    <div class="picker-card">
+      <label for="selB">Person B</label>
+      <select id="selB"><option value="">Choose a person</option></select>
+    </div>
+  </div>
+
+  <div class="rel-picker" role="group" aria-labelledby="relLabel">
+    <span class="rel-label" id="relLabel">Relationship</span>
+    <span class="rel-opts">
+      <button type="button" data-rel="partners" aria-pressed="false">Partners</button>
+      <button type="button" data-rel="friends" aria-pressed="true">Friends</button>
+      <button type="button" data-rel="family" aria-pressed="false">Family</button>
+    </span>
+    <span class="rel-hint" id="relHint"></span>
+  </div>
+
+  <div id="empty">
+    <div class="big">✦</div>
+    <div>Choose two people above to see their compatibility reading.</div>
+  </div>
+
+  <div id="report" style="display:none;"></div>
+
+</div>
+
+<script src="data/chart-data.js"></script>
+<script src="data/access.js"></script>
+<script src="src/compat-engine.js"></script>
+<script>
+(function() {
+
+// ─── data ────────────────────────────────────────────────────────────────────
+
+var DATA = window.VEDIC_DATA || {};
+var ALL_CHARTS = DATA.charts || {};
+// Shared links: only the charts in the link, and only if Compatibility was ticked (cp=1)
+var ACCESS = window.VEDIC_ACCESS.resolve(Object.keys(ALL_CHARTS));
+var CHARTS = {};
+if (ACCESS.compat) ACCESS.allowed.forEach(function(id) { CHARTS[id] = ALL_CHARTS[id]; });
+var BACK = "index.html" + location.search;
+document.querySelectorAll('a[href="index.html"]').forEach(function(a) { a.href = BACK; });
+if (!ACCESS.compat) {
+  document.querySelector(".wrap").innerHTML =
+    "<div class='section-titles'><h1>Compatibility isn't included</h1>" +
+    "<p class='tab-sub'>This link doesn't include the Compatibility page. <a href='" + BACK + "'>Back to the chart</a></p></div>";
+  return;
+}
+
+var E = window.VEDIC_COMPAT;
+
+// ─── rendering ────────────────────────────────────────────────────────────────
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function section(title, sub) {
+  var sec = el("div", "section");
+  var sh = el("div", "section-header");
+  sh.appendChild(el("h2", null, title));
+  if (sub) sh.appendChild(el("span", "sub", sub));
+  sec.appendChild(sh);
+  return sec;
+}
+
+var ASPECT_SHORT = { conj:"☌", opp:"☍", tri:"△", sq:"□", sxt:"⚹" };
+var ASPECT_BADGE_CLS = { conj:"aspect-conj", opp:"aspect-opp", tri:"aspect-tri", sq:"aspect-sq", sxt:"aspect-sxt" };
+
+function renderReport(r) {
+  var wrap = document.getElementById("report");
+  wrap.innerHTML = "";
+
+  // Pair story
+  var banner = el("div", "summary-banner");
+  banner.appendChild(el("div", "headline accent", r.nameA + " and " + r.nameB));
+  [["What connects you", r.story.theme], ["What takes work", r.story.tension]].forEach(function (row) {
+    var d = el("div", "story-row");
+    d.appendChild(el("div", "story-k", row[0]));
+    d.appendChild(el("p", null, row[1]));
+    banner.appendChild(d);
+  });
+  if (r.elementLine) banner.appendChild(el("p", "element-line", r.elementLine));
+  wrap.appendChild(banner);
+
+  // Moon match score
+  var full = r.rel === "partners";
+  var sec = section("Moon match",
+    full ? "The traditional eight-part score from your two Moons, out of 36"
+         : "The four parts of the traditional Moon score that apply to any relationship");
+  var head = el("div", "score-head");
+  head.appendChild(el("span", "score-total", E.fmt(r.score.total) + " / " + r.score.max));
+  head.appendChild(el("span", "score-note", r.score.note.replace(/^[\d.]+ of \d+\.\s*/, "")));
+  sec.appendChild(head);
+  var list = el("div", "koota-list");
+  r.score.rows.forEach(function (k) {
+    var row = el("div", "koota-row");
+    var name = el("div", "koota-name", k.label);
+    name.appendChild(el("span", "koota-term", k.term));
+    row.appendChild(name);
+    var pts = el("div", "koota-pts", E.fmt(k.points) + " of " + k.max);
+    var bar = el("span", "koota-bar"); var fillEl = el("span"); fillEl.style.width = (100 * k.points / k.max) + "%";
+    bar.appendChild(fillEl); pts.appendChild(bar);
+    row.appendChild(pts);
+    row.appendChild(el("div", "koota-line", k.line));
+    list.appendChild(row);
+  });
+  sec.appendChild(list);
+  sec.appendChild(el("p", "method-note", full
+    ? "This is the gender-neutral version: checks that traditionally run one way, from groom to bride, are scored both ways and averaged. Birth stars: " +
+      r.nameA + ", " + r.moonA.nak + "; " + r.nameB + ", " + r.moonB.nak + "."
+    : "The other four parts of the full score cover marriage, physical match and children, so they are left out here. Checks that traditionally run one way are scored both ways and averaged. Birth stars: " +
+      r.nameA + ", " + r.moonA.nak + "; " + r.nameB + ", " + r.moonB.nak + "."));
+  wrap.appendChild(sec);
+
+  // Links to each person's own chart
+  var links = r.spotlightsA.concat(r.spotlightsB);
+  if (links.length) {
+    var ls = section("Where you touch each other's charts", "Contacts with each person's chart ruler, luck planet and busiest house");
+    var ll = el("div", "link-list");
+    links.forEach(function (s) { ll.appendChild(el("div", "link-item", s.text)); });
+    ls.appendChild(ll);
+    wrap.appendChild(ls);
+  }
+
+  // Closest contacts
+  if (r.aspects.length) {
+    var as = section("Closest planet contacts", "The " + r.aspects.length + " tightest angles between your planets, by degree");
+    var al = el("div", "aspect-list");
+    r.aspects.forEach(function (a) {
+      var row = el("div", "aspect-row");
+      row.appendChild(el("div", "aspect-badge " + ASPECT_BADGE_CLS[a.type], ASPECT_SHORT[a.type]));
+      var body = el("div");
+      var t = el("div", "bodies", r.nameA + "’s " + a.planetA + " " + a.label + " " + r.nameB + "’s " + a.planetB);
+      t.appendChild(el("span", "orb", a.orbText));
+      body.appendChild(t);
+      body.appendChild(el("div", "reading", a.text));
+      row.appendChild(body);
+      al.appendChild(row);
+    });
+    as.appendChild(al);
+    wrap.appendChild(as);
+  }
+
+  // House overlays
+  [[r.nameA, r.nameB, r.overlaysAtoB, "a"], [r.nameB, r.nameA, r.overlaysBtoA, "b"]].forEach(function (o) {
+    if (!o[2].length) return;
+    var os = section(o[0] + " in " + o[1] + "’s life", "Where " + o[0] + "’s planets land in " + o[1] + "’s houses");
+    var grid = el("div", "overlay-grid");
+    o[2].forEach(function (ov) {
+      var card = el("div", "overlay-card");
+      var label = el("div", "planet-label");
+      label.appendChild(el("span", "pill pill-" + o[3], o[0]));
+      label.appendChild(el("span", "planet-name", ov.planets.join(", ")));
+      label.appendChild(el("span", "house-tag", E.ordinal(ov.house) + " house, " + E.houseName(ov.house, r.rel)));
+      card.appendChild(label);
+      card.appendChild(el("div", "reading", ov.text));
+      grid.appendChild(card);
+    });
+    os.appendChild(grid);
+    wrap.appendChild(os);
+  });
+
+  // Birth stars
+  var ns = section("Birth stars", "The nakshatra each Moon sits in");
+  var row = el("div", "nak-row");
+  [[r.nameA, r.moonA], [r.nameB, r.moonB]].forEach(function (m, i) {
+    if (i) row.appendChild(el("div", "nak-arrow", "↔"));
+    var card = el("div", "nak-card");
+    card.appendChild(el("div", "name", m[1].nak));
+    card.appendChild(el("div", "detail", m[0] + "’s birth star, Moon in " + m[1].sign));
+    if (m[1].themes) card.appendChild(el("div", "desc", m[1].themes));
+    row.appendChild(card);
+  });
+  ns.appendChild(row);
+  wrap.appendChild(ns);
+}
+
+// ─── init ─────────────────────────────────────────────────────────────────────
+
+function populate() {
+  var selA = document.getElementById("selA");
+  var selB = document.getElementById("selB");
+  Object.keys(CHARTS).forEach(function(id) {
+    var c = CHARTS[id];
+    var oA = document.createElement("option"); oA.value = id; oA.textContent = c.name; selA.appendChild(oA);
+    var oB = document.createElement("option"); oB.value = id; oB.textContent = c.name; selB.appendChild(oB);
+  });
+}
+
+var rel = "friends", relTouched = false;
+
+function setRel(v) {
+  rel = v;
+  document.querySelectorAll(".rel-picker button").forEach(function (b) {
+    b.setAttribute("aria-pressed", b.getAttribute("data-rel") === v ? "true" : "false");
+  });
+}
+
+function onChange() {
+  var idA = document.getElementById("selA").value;
+  var idB = document.getElementById("selB").value;
+  var empty = document.getElementById("empty");
+  var report = document.getElementById("report");
+  var hint = document.getElementById("relHint");
+  var partnerBtn = document.querySelector('.rel-picker button[data-rel="partners"]');
+  var minor = (idA && E.isMinor(CHARTS[idA])) || (idB && E.isMinor(CHARTS[idB]));
+  partnerBtn.disabled = !!minor;
+  partnerBtn.style.display = minor ? "none" : "";
+  hint.textContent = minor ? "Partners isn't offered when one person is under 18." : "";
+  if (minor && rel !== "family" && (rel === "partners" || !relTouched)) setRel("family");
+
+  if (!idA || !idB || idA === idB) {
+    empty.style.display = "";
+    report.style.display = "none";
+    empty.querySelector("div:last-child").textContent = idA && idB
+      ? "Choose two different people."
+      : "Choose two people above to see how their charts fit together.";
+    return;
+  }
+  empty.style.display = "none";
+  report.style.display = "";
+  renderReport(E.buildReport(CHARTS[idA], CHARTS[idB], rel));
+}
+
+document.querySelectorAll(".rel-picker button").forEach(function (b) {
+  b.addEventListener("click", function () { relTouched = true; setRel(b.getAttribute("data-rel")); onChange(); });
+});
+
+// Keyboard-detected focus rings
+document.addEventListener("keydown", function(e) { if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) document.documentElement.classList.add("kbd"); });
+document.addEventListener("pointerdown", function() { document.documentElement.classList.remove("kbd"); });
+
+populate();
+document.getElementById("selA").addEventListener("change", onChange);
+document.getElementById("selB").addEventListener("change", onChange);
+
+})();
+</script>
+</body>
+</html>

@@ -266,62 +266,62 @@ Ketu sits in Vishakha, a goal-driven star, so part of you is always looking at w
 
 ## The Houses (Bhavas)
 
-### House 1 · Aries · Self, body, temperament
+### House 1 · Aries · Identity, body, temperament, first impressions
 **Occupants:** Venus, Rahu
 
 Venus and Rahu both sit here, so your looks, charm and a strong drive to define yourself are the first things people notice. You're quick and direct, and a little restless. This is one of your best-supported houses, with 33 points.
 
-### House 2 · Taurus · Wealth, speech, family, food
+### House 2 · Taurus · Money, speech, family, food
 **Occupants:** Sun
 
 Your Sun sits here, the strongest planet in your chart, so money and your voice are central to who you are. You save, you speak with authority, and you value family traditions. The house scores low on points (22), so savings grow through habit and steady effort.
 
-### House 3 · Gemini · Courage, effort, siblings, skills
+### House 3 · Gemini · Effort, siblings, skills, short trips
 **Occupants:** Mars, Mercury
 
 Mars and Mercury share this house, giving you a sharp tongue, quick hands and a love of learning new skills. Both sit close to the Sun, so your efforts can scatter. Siblings, neighbors and short trips play a large part in your life.
 
-### House 4 · Cancer · Home, mother, comfort, inner peace
+### House 4 · Cancer · Mother, property, comfort, emotional security
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your Moon rules this house and sits in your house of friends. You're happiest in a home where people drop by, and your mother may be sociable or community-minded. Home is a place you share.
 
-### House 5 · Leo · Creativity, children, romance, mind
+### House 5 · Leo · Children, intelligence, self-expression, pleasure
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your Sun rules this house and sits in your house of money, so creative work tends to become paid work. Your Moon and Saturn both look at this house. Romance often grows out of friendship, and creative success comes slowly and lasts.
 
-### House 6 · Virgo · Work, health, service, obstacles
+### House 6 · Virgo · Daily routines, service, illness, rivals
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Mercury rules this house from your house of skills, so your daily work goes best when it uses your mind and your voice. Mars and Jupiter both look here, which helps you outwork problems. Watch your nerves, because stress shows up in your body fast.
 
-### House 7 · Libra · Partnership, marriage, the public
+### House 7 · Libra · Partnership, marriage, contracts, the public
 **Occupants:** Ketu
 
 Ketu sits here, so you know how to be a good partner almost by instinct, and you can stay a little detached. Venus, the ruler of this house, sits on your rising sign, so partners are drawn in by your charm. The house scores low (22), so relationships need regular attention to stay strong.
 
-### House 8 · Scorpio · Transformation, depth, shared resources
+### House 8 · Scorpio · Sudden change, secrets, shared money, inheritance
 **Occupants:** Saturn
 
 Saturn sits here, giving you patience with crisis, other people's money and hard conversations. You handle the things others avoid. The house scores well (31), so you come through big changes stronger.
 
-### House 9 · Sagittarius · Fortune, dharma, higher learning, father
+### House 9 · Sagittarius · Luck, higher learning, teachers, father
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Jupiter rules your luck and higher learning from your house of career, where it struggles. Your beliefs are practical, and work tests them. Mars and Mercury both look at this house, so you like to argue your way to what you believe.
 
-### House 10 · Capricorn · Career, status, authority, public role
+### House 10 · Capricorn · Status, reputation, authority, public role
 **Occupants:** Jupiter
 
 Jupiter sits here in a sign where it struggles, so recognition at work comes slower than you'd like and depends on steady effort. Saturn, the ruler of this house, sits in your house of change, pointing to a career that turns on crisis or research. Mentors help most once you've earned their trust.
 
-### House 11 · Aquarius · Gains, networks, aspirations
+### House 11 · Aquarius · Income, friends, groups, hopes
 **Occupants:** Moon
 
 Your Moon sits here, and this is the best-supported house in your chart (34 points). Your luck and your emotional comfort both come through friends and groups. Your gains grow through people you know.
 
-### House 12 · Pisces · Release, spirituality, seclusion, foreign
+### House 12 · Pisces · Rest, solitude, expenses, foreign places
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Jupiter rules this house too, so rest, travel abroad and spiritual life are tied to your career. The house scores well (30), and time away, retreats or long trips restore you. You need more solitude than your social life suggests.
@@ -362,10 +362,9 @@ Total 337 bindus across 12 signs · average ~28.
 | 12th | Pisces | 30 | Strong. Rest, retreats and travel abroad restore you. |
 
 **What it means:**
-- Your 11th (Aquarius, 34) and 1st (Aries, 33) score highest. People and your own presence are your best-supported areas.
-- The 2nd (Taurus) and 7th (Libra) score lowest, at 22 each. Savings and partnership both reward deliberate effort.
-- Your career house (Capricorn, 25) is below average, which matches the slow-building Jupiter there.
-- For timing, Jupiter and Saturn moving through Aquarius, Aries or Scorpio tend to bring better results.
+- **Highest Score:** Your 11th (Aquarius, 34) and 1st (Aries, 33) score highest. People and your own presence are your best-supported areas.
+- **High Scores:** The 2nd (Taurus) and 7th (Libra) score lowest, at 22 each. Savings and partnership both reward deliberate effort.
+- **Lowest Scores:** Your career house (Capricorn, 25) is below average, which matches the slow-building Jupiter there.
 
 ---
 *Generated from the birth-chart data (VedAstro · Swiss Ephemeris · Raman ayanamsa). Vedic astrology is a symbolic language describing tendencies, not fixed verdicts.*

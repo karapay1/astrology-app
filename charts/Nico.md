@@ -263,62 +263,62 @@ The lesson here is letting go, and it doesn't mean leaving the relationship. It 
 
 ## The Houses (Bhavas)
 
-### House 1 · Taurus · Self, body, temperament
+### House 1 · Taurus · Identity, body, temperament, first impressions
 **Occupants:** Rahu
 
 Rahu sits on your rising sign, so your steady, sensory Taurus presence carries a magnetic edge. You're drawn to beauty, comfort and things you can touch. Venus rules this house and sits in your house of career, which carries your sense of self into your work.
 
-### House 2 · Gemini · Wealth, speech, family, food
+### House 2 · Gemini · Money, speech, family, food
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your voice and mind are quick and curious, from very early on. Speech is lively and jumps between topics. Mercury rules this house from your house of solitude, so your words and your money habits take shape in private first, and early learning surroundings matter a lot.
 
-### House 3 · Cancer · Courage, effort, siblings, skills
+### House 3 · Cancer · Effort, siblings, skills, short trips
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 You move when it feels safe, and you want to feel emotionally secure before you venture out. Jupiter looks on this house from your house of friends, which adds warmth and confidence to how you communicate and learn. The Moon, which rules it, sits in your house of home, so courage grows from a settled base.
 
-### House 4 · Leo · Home, mother, comfort, inner peace
+### House 4 · Leo · Mother, property, comfort, emotional security
 **Occupants:** Moon
 
 Your Moon sits here, which gives your home personality, warmth and plenty of expression. Home is alive with people and play. Saturn and Mars both look on this house from your house of career, so your home also gets structure and patience, with a bit of energy on top.
 
-### House 5 · Virgo · Creativity, children, romance, mind
+### House 5 · Virgo · Children, intelligence, self-expression, pleasure
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Play and creativity are careful and love detail. You notice the particulars and learn by doing. Jupiter looks on this house, so you also want meaning in your play, and Mercury rules it from your house of solitude, so ideas often grow in private.
 
-### House 6 · Libra · Work, health, service, obstacles
+### House 6 · Libra · Daily routines, service, illness, rivals
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Daily routines and health are handled with balance and an eye for fairness. You don't like to push things by force. Venus rules this house and sits in your house of career, so your sense of beauty and harmony is tied to staying well.
 
-### House 7 · Scorpio · Partnership, marriage, the public
+### House 7 · Scorpio · Partnership, marriage, contracts, the public
 **Occupants:** Ketu
 
 Ketu here makes close partnerships deep, intense and a bit mysterious. They teach you through depth, and they won't be easy. Mars rules this house from your house of career, so you bring drive and directness when you eventually meet people one to one.
 
-### House 8 · Sagittarius · Transformation, depth, shared resources
+### House 8 · Sagittarius · Sudden change, secrets, shared money, inheritance
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 You meet change and transformation with curiosity and a quiet faith that things resolve. Jupiter rules this house from its own sign in your house of friends, which gives big life transitions a gentle, philosophical tone. Research and hidden topics come naturally.
 
-### House 9 · Capricorn · Fortune, dharma, higher learning, father
+### House 9 · Capricorn · Luck, higher learning, teachers, father
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your good fortune and sense of purpose arrive through structure, patience and hard-won understanding. Saturn rules this house and sits comfortably in your house of career, which means this part of your life is exactly what Saturn is built to deliver. It happens in its own time.
 
-### House 10 · Aquarius · Career, status, authority, public role
+### House 10 · Aquarius · Status, reputation, authority, public role
 **Occupants:** Mars, Venus, Saturn
 
 Mars, Venus and Saturn all sit here, which makes this the most important house in your chart. Saturn anchors it. Mars adds drive, and Venus brings warmth. Your public life will combine purposeful effort with charm, and you work well inside larger systems.
 
-### House 11 · Pisces · Gains, networks, aspirations
+### House 11 · Pisces · Income, friends, groups, hopes
 **Occupants:** Jupiter
 
 Jupiter sits here in its own sign, which gives you a warm, generous circle of friends and a steady sense of purpose. Gains come as a network that grows over time, more than as sudden windfalls. The instinct to give and connect is strong.
 
-### House 12 · Aries · Release, spirituality, seclusion, foreign
+### House 12 · Aries · Rest, solitude, expenses, foreign places
 **Occupants:** Sun, Mercury
 
 Your Sun and Mercury sit here, so your inner world is rich and active. This is the house of solitude, but your Sun is strong in it and gives you privacy without weakness. Sleep, imagination and private thinking are sources of strength for you.
@@ -359,10 +359,9 @@ Total 337 bindus across 12 signs · average ~28.
 | 12th | Aries | 20 | Lowest at 20. Rest and retreat need deliberate care, even with your strong Sun and Mercury here. |
 
 **What it means:**
-- Your career house and your house of depth tie for the top at 35, so work and research-minded effort are your best-supported areas. Saturn, your luck planet, sits in the career house.
-- Daily routines (32), speech and learning (31) and fortune (30) are also well backed. Your habits, studies and sense of purpose have a solid base.
-- Rest scores lowest at 20, with your body and your courage at 24. Plan downtime and routines for health on purpose.
-- For timing, the slow planets Jupiter and Saturn tend to help most as they pass through Sagittarius, Aquarius or Libra.
+- **Highest Score:** Your career house and your house of depth tie for the top at 35, so work and research-minded effort are your best-supported areas. Saturn, your luck planet, sits in the career house.
+- **High Scores:** Daily routines (32), speech and learning (31) and fortune (30) are also well backed. Your habits, studies and sense of purpose have a solid base.
+- **Lowest Scores:** Rest scores lowest at 20, with your body and your courage at 24. Plan downtime and routines for health on purpose.
 
 ---
 *Generated from the birth-chart data (VedAstro · Swiss Ephemeris · Raman ayanamsa). Vedic astrology is a symbolic language describing tendencies, not fixed verdicts.*

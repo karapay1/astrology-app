@@ -266,62 +266,62 @@ It sits next to your chart's great obstacle-remover, Jupiter, which makes your i
 
 ## The Houses (Bhavas)
 
-### House 1 · Aquarius · Self, body, temperament
+### House 1 · Aquarius · Identity, body, temperament, first impressions
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 You come across as independent, humane and a little unconventional, and you lead with your mind. Your chart ruler, Saturn, sits in your house of solitude, so patience and private effort are built into who you are.
 
-### House 2 · Pisces · Wealth, speech, family, food
+### House 2 · Pisces · Money, speech, family, food
 **Occupants:** Sun, Mercury
 
 Your Sun and Mercury sit here, so your voice is imaginative and persuasive, and it works best when you trust your instincts. Income can come through creative, healing or foreign-linked work, or anything that runs on feeling and vision. Family and money are bound up with your sense of self.
 
-### House 3 · Aries · Courage, effort, siblings, skills
+### House 3 · Aries · Effort, siblings, skills, short trips
 **Occupants:** Venus
 
 Venus sits here, which gives you charm, initiative and a creative way with words. Effort comes naturally and tends to come back to you well. From here Venus looks straight at your house of luck.
 
-### House 4 · Taurus · Home, mother, comfort, inner peace
+### House 4 · Taurus · Mother, property, comfort, emotional security
 **Occupants:** Moon
 
 Your Moon sits here at its strongest, which makes home a sanctuary: beautiful, stable and emotionally nourishing. Your inner life and your bond with your mother are steady sources of strength. You recharge through comfort and quiet, so protect that time.
 
-### House 5 · Gemini · Creativity, children, romance, mind
+### House 5 · Gemini · Children, intelligence, self-expression, pleasure
 **Occupants:** Mars
 
 Mars sits here and gives your creative and intellectual life a quick, restless energy. You love novelty and mental challenge, and romance starts with wit and a good conversation. Your career is tied to this house, so bold ideas turn into work.
 
-### House 6 · Cancer · Work, health, service, obstacles
+### House 6 · Cancer · Daily routines, service, illness, rivals
 **Occupants:** Jupiter, Ketu
 
 Jupiter and Ketu share this house, which makes it your best one for overcoming obstacles and serving others. Trouble in daily life, health and work tends to resolve through patience and generosity, and adversity has a ceiling. Take care with over-work, because Ketu can make it feel like your identity.
 
-### House 7 · Leo · Partnership, marriage, the public
+### House 7 · Leo · Partnership, marriage, contracts, the public
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your ideal partner is warm and proud, with a strong presence. You're drawn to people who are sure of themselves. The house is empty, and its ruler, the Sun, sits in your house of money and speech. Partnership for you is built around shared resources, family and the everyday life you make together.
 
-### House 8 · Virgo · Transformation, depth, shared resources
+### House 8 · Virgo · Sudden change, secrets, shared money, inheritance
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 No planets sit here, and its ruler, Mercury, sits in your house of speech and money. Your approach to deep change is careful and analytical, and what you research feeds back into your voice and your resources. Shared money and major life changes reward slow, deliberate handling.
 
-### House 9 · Libra · Fortune, dharma, higher learning, father
+### House 9 · Libra · Luck, higher learning, teachers, father
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your outlook leans toward fairness, beauty and balance, and fortune arrives through harmonious, collaborative channels. Venus rules this house and sits in your house of effort, so your daily creative work is a direct line to your longer-term luck. You learn as much through relationships and taste as through formal study.
 
-### House 10 · Scorpio · Career, status, authority, public role
+### House 10 · Scorpio · Status, reputation, authority, public role
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your career is drawn toward depth: research, psychology, healing, crisis work and anything that uncovers what's hidden. The house is empty, and its ruler Mars sits in your house of creativity, so your drive runs through ideas. Jupiter looks at this house from your work house and adds protection.
 
-### House 11 · Sagittarius · Gains, networks, aspirations
+### House 11 · Sagittarius · Income, friends, groups, hopes
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Gains come through teaching, wisdom and a wide, optimistic network, and you attract friends who think big. The house is empty, and its ruler Jupiter sits at full strength in your work house. Your gains follow meaningful service and the daily work you put in.
 
-### House 12 · Capricorn · Release, spirituality, seclusion, foreign
+### House 12 · Capricorn · Rest, solitude, expenses, foreign places
 **Occupants:** Saturn, Rahu
 
 Saturn and Rahu share this house, which gives you a structured inner life and a pull toward solitude and private study. Foreign places or unconventional settings may play a part in your story. Of all your houses, this one rewards patience and inner work most.
@@ -362,10 +362,9 @@ Total 337 bindus across 12 signs · average ~28.
 | 12th | Capricorn | 29 | Above average. Solitude, inner life and foreign or spiritual pursuits are well backed, and Saturn is at home here. |
 
 **What it means:**
-- Your work house and gains house tie at 32. Doing the job well and building a network are the things that reward you most easily.
-- Your houses of money, home and career each score a strong 31, so resources, home life and career all have solid backing.
-- Your house of deep change scores 22, and your houses of creativity and partnership score 24. Creative risk, shared money and partnership go better with deliberate effort.
-- For timing, look at periods when Jupiter and Saturn move through your higher-scoring signs: Cancer, Sagittarius, Pisces, Taurus and Scorpio.
+- **Highest Score:** Your work house and gains house tie at 32. Doing the job well and building a network are the things that reward you most easily.
+- **High Scores:** Your houses of money, home and career each score a strong 31, so resources, home life and career all have solid backing.
+- **Lowest Scores:** Your house of deep change scores 22, and your houses of creativity and partnership score 24. Creative risk, shared money and partnership go better with deliberate effort.
 
 ---
 *Generated from the birth-chart data (VedAstro · Swiss Ephemeris · Raman ayanamsa). Vedic astrology is a symbolic language describing tendencies, not fixed verdicts.*

@@ -263,62 +263,62 @@ To steady it, let go of fixed ideas, notice the limits you've set for yourself, 
 
 ## The Houses (Bhavas)
 
-### House 1 · Aquarius · Self, body, temperament
+### House 1 · Aquarius · Identity, body, temperament, first impressions
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 You come across as independent, inventive and a little unconventional, and you lead with your mind. Your chart ruler, Saturn, sits in your house of career, so who you are and what you do are closely linked.
 
-### House 2 · Pisces · Wealth, speech, family, food
+### House 2 · Pisces · Money, speech, family, food
 **Occupants:** Rahu
 
 Rahu here gives you a strong drive to build resources, often through creative, online or overseas work. Your income can swing, so a cushion helps. Your imaginative, persuasive way of speaking is one of your assets.
 
-### House 3 · Aries · Courage, effort, siblings, skills
+### House 3 · Aries · Effort, siblings, skills, short trips
 **Occupants:** Jupiter
 
 Jupiter here makes you a principled self-starter and a natural teacher. You grow by taking bold first steps and by mentoring the people around you.
 
-### House 4 · Taurus · Home, mother, comfort, inner peace
+### House 4 · Taurus · Mother, property, comfort, emotional security
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 You need a beautiful, stable home that feels good to be in. Its ruler is Venus, your luck planet, which sits in your house of partnership. Making your home comfortable, ideally with someone you love, is one of the most direct ways to bring your good fortune in.
 
-### House 5 · Gemini · Creativity, children, romance, mind
+### House 5 · Gemini · Children, intelligence, self-expression, pleasure
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your creativity runs through words, ideas and wit, and romance starts with a good conversation. This area scores highest in your whole chart, so creative projects and matters of the heart come easily to you.
 
-### House 6 · Cancer · Work, health, service, obstacles
+### House 6 · Cancer · Daily routines, service, illness, rivals
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 You bring emotional care into your daily work and the way you look after others. Its ruler, the Moon, sits in your house of career, so stress at work shows up in your body, often in your stomach. Build rest into your week.
 
-### House 7 · Leo · Partnership, marriage, the public
+### House 7 · Leo · Partnership, marriage, contracts, the public
 **Occupants:** Sun, Mars, Mercury, Venus
 
 Four planets make close relationships the main stage of your life. You and your partners tend to be warm, proud and strong-willed, which makes for magnetic pairings and some heat to manage. Client-facing and public work suits you well.
 
-### House 8 · Virgo · Transformation, depth, shared resources
+### House 8 · Virgo · Sudden change, secrets, shared money, inheritance
 **Occupants:** Ketu
 
 Ketu here gives you the instincts of a researcher: you're drawn to psychology, healing and anything hidden. You hold joint money and shared resources loosely, and life brings you a few big resets that change your direction.
 
-### House 9 · Libra · Fortune, dharma, higher learning, father
+### House 9 · Libra · Luck, higher learning, teachers, father
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your philosophy of life is fair-minded, and luck often comes through partners and mentors. This area scores lowest in your chart and is ruled by Venus, so growth here takes patience and deliberate investment.
 
-### House 10 · Scorpio · Career, status, authority, public role
+### House 10 · Scorpio · Status, reputation, authority, public role
 **Occupants:** Moon, Saturn
 
 With your Moon and your chart ruler both here, your career is intense and needs to mean something. Research, healing, psychology, investigation and turnaround work all fit. Saturn builds your authority slowly, and the Moon means you feel the weight of your work.
 
-### House 11 · Sagittarius · Gains, networks, aspirations
+### House 11 · Sagittarius · Income, friends, groups, hopes
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your gains come through knowledge and teaching, and through a network of generous, principled friends. Its ruler, Jupiter, sits in your house of communication, so what you share tends to come back to you.
 
-### House 12 · Capricorn · Release, spirituality, seclusion, foreign
+### House 12 · Capricorn · Rest, solitude, expenses, foreign places
 **Occupants:** — (empty: this life-area plays out through its ruling planet and aspects)
 
 Your inner life is disciplined and steady. You spend energy on long-term, behind-the-scenes or overseas projects, and since Saturn rules this house too, rest and solitude work best when you schedule them.
@@ -359,10 +359,9 @@ Total 337 bindus across 12 signs · average ~28.
 | 12th | Capricorn | 30 | Strong. Your inner life and your ability to rest are well supported. |
 
 **What it means:**
-- Creativity and romance are your best-supported areas, with 36 points, the highest in your chart.
-- Courage and research both score 31, so bold effort and deep investigation are strengths you can rely on.
-- Luck (20) and partnership (23) score lowest. Both are central to your life, and both grow with patience and care. Venus rules your luck house, one more sign that your good fortune is something you build on purpose.
-- For timing, Jupiter and Saturn tend to bring better results as they move through Gemini, Aries, Virgo and Capricorn.
+- **Highest Score:** Creativity and romance are your best-supported areas, with 36 points, the highest in your chart.
+- **High Scores:** Courage and research both score 31, so bold effort and deep investigation are strengths you can rely on.
+- **Lowest Scores:** Luck (20) and partnership (23) score lowest. Both are central to your life, and both grow with patience and care. Venus rules your luck house, one more sign that your good fortune is something you build on purpose.
 
 ---
 *Generated from the birth-chart data (VedAstro · Swiss Ephemeris · Raman ayanamsa). Vedic astrology is a symbolic language describing tendencies, not fixed verdicts.*
