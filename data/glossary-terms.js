@@ -1,0 +1,80 @@
+/*
+ * Vedic terms explained on the chart pages
+ * ----------------------------------------
+ * index.html scans the rendered chart text for every word in `words` and turns
+ * the first use in each section into a link with a hover/focus popover. The
+ * link goes to `anchor` on learn.html (A–Z glossary tab), so every entry here
+ * needs a matching `id` there.
+ *
+ * When chart copy or site text starts using a new Vedic term, add it here
+ * (and to learn.html) rather than explaining it inline in one chart.
+ * Definitions: plain English, one or two short sentences, no other jargon.
+ */
+window.VEDIC_TERMS = [
+  { id: "house", anchor: "bhava", title: "House",
+    words: ["house", "houses"],
+    def: "One of twelve areas of life in your chart, like home, career or partnership. A planet in a house brings its energy to that area." },
+  { id: "rising-sign", anchor: "lagna", title: "Rising sign (ascendant)",
+    words: ["rising sign", "ascendant", "lagna"],
+    def: "The sign coming up over the eastern horizon when you were born. It becomes your 1st house, and the other eleven houses follow in order from it." },
+  { id: "house-ruler", anchor: "bhava-lord", title: "Ruler of a house",
+    words: ["ruler", "rulers", "ruling planet", "house lord", "lord"],
+    def: "Every sign has a planet in charge of it. That planet rules the house the sign sits on, so it has a say in that area of life wherever it is in your chart." },
+  { id: "own-sign", anchor: "swakshetra", title: "Own sign",
+    words: ["own sign", "home sign"],
+    def: "A sign that a planet rules. A planet in its own sign is comfortable and reliable, like being at home." },
+  { id: "transit", anchor: "transit", title: "Transit",
+    words: ["transit", "transits"],
+    def: "Where a planet is moving in the sky now, compared with where it was when you were born. Slow planets like Jupiter and Saturn mark long stretches of life." },
+  { id: "aspect", anchor: "drishti", title: "Aspect",
+    words: ["aspect", "aspects"],
+    def: "A planet's influence on a house it doesn't sit in. Every planet looks at the house opposite it, and Mars, Jupiter and Saturn look at a few more." },
+  { id: "sidereal", anchor: "ayanamsa", title: "Sidereal zodiac",
+    words: ["sidereal"],
+    def: "The zodiac Vedic astrology uses, lined up with the stars. It sits about 24 degrees behind the Western zodiac, so your Vedic signs can differ from your Western ones." },
+  { id: "maraka", anchor: "maraka", title: "Maraka",
+    words: ["maraka"],
+    def: "A traditional label for the planets that rule the 2nd and 7th houses. Old texts tied them to endings. Most astrologers today read a maraka as a planet whose periods bring big life changes, not danger." },
+  { id: "yogakaraka", anchor: "yogakaraka", title: "Yogakaraka",
+    words: ["yogakaraka"],
+    def: "A planet that rules both a house of action (the 4th, 7th or 10th) and a house of luck (the 5th or 9th). Holding both roles makes it the most helpful planet in the chart." },
+  { id: "moolatrikona", anchor: "moolatrikona", title: "Moolatrikona (root sign)",
+    words: ["moolatrikona", "root sign"],
+    def: "The stretch of a sign where a planet works most reliably. In strength it sits just below exalted and above own sign." },
+  { id: "combust", anchor: "combust", title: "Combust",
+    words: ["combust"],
+    def: "A planet so close to the Sun that the Sun's light drowns it out. It tends to work through your sense of self rather than on its own." },
+  { id: "exalted", anchor: "uccha-neecha", title: "Exalted",
+    words: ["exalted", "exaltation"],
+    def: "The one sign where a planet is at its peak. This is the strongest placement it can have." },
+  { id: "debilitated", anchor: "uccha-neecha", title: "Debilitated",
+    words: ["debilitated", "debilitation"],
+    def: "The one sign where a planet is weakest. Its gifts are still there, but they grow with patience and practice." },
+  { id: "nakshatra", anchor: "nakshatra", title: "Nakshatra (birth star)",
+    words: ["nakshatra", "nakshatras", "birth star"],
+    def: "One of 27 narrow slices of the sky, each about 13°. The birth star a planet sits in adds a specific flavor on top of its zodiac sign." },
+  { id: "pada", anchor: "pada", title: "Pada (quarter)",
+    words: ["pada", "padas"],
+    def: "A quarter of a birth star. Each birth star has four, and the quarter a planet sits in narrows its flavor further." },
+  { id: "navamsa", anchor: "divisional-charts", title: "Navamsa (inner chart)",
+    words: ["navamsa", "navamsha", "inner chart"],
+    def: "A second chart made by splitting each sign into nine parts. It shows the deeper quality a planet carries beneath the surface." },
+  { id: "shadbala", anchor: "shadbala", title: "Shadbala (planet strength)",
+    words: ["shadbala", "planet strength"],
+    def: "Vedic astrology's six-part score for a planet's overall strength. This site shows it in points (virupas). 60 points make one rupa." },
+  { id: "ishta-kashta", anchor: "ishta-kashta", title: "Ease and challenge scores",
+    words: ["ease score", "challenge score", "ishta", "kashta"],
+    def: "Two scores from 0 to 60 that show how much a planet tends to bring ease (ishta) and how much it brings challenge (kashta). They come from its strength and its position." },
+  { id: "lunar-node", anchor: "rahu-ketu", title: "Lunar node",
+    words: ["lunar node", "lunar nodes", "Rahu", "Ketu"],
+    def: "Rahu and Ketu are the two points where the Moon's path crosses the Sun's. They aren't physical planets, so they have no strength scores." },
+  { id: "ashtakavarga", anchor: "ashtakavarga", title: "Ashtakavarga",
+    words: ["ashtakavarga"],
+    def: "A score for each house showing how much support it gets from the planets. 30 or more is strong, under 25 is weak." },
+  { id: "dasha", anchor: "dasha", title: "Dasha (life period)",
+    words: ["dasha", "dashas", "sub-period", "sub-periods"],
+    def: "A long stretch of life run by one planet. Nine periods follow in a fixed order over 120 years, and each splits into nine shorter sub-periods." },
+  { id: "bindu", anchor: "bindu", title: "Bindu",
+    words: ["bindu", "bindus"],
+    def: "One point of support in the ashtakavarga score. Each planet gives a house a bindu or doesn't." }
+];
