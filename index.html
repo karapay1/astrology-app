@@ -945,6 +945,8 @@
     .pd-divider { border: none; border-top: 1px solid var(--color-border-default); margin: 0; height: 0; align-self: stretch; }
     .pd-readwrap { display: flex; flex-direction: column; gap: var(--spacing-7); }
     .pd-readhead { font-family: var(--font-display); font-weight: var(--text-weight-xbold); font-size: var(--text-size-lg); line-height: 1.1; color: var(--color-foreground-intense); margin: 0; }
+    .pd-readbody .pd-lovehead { margin-top: var(--spacing-5); color: var(--color-foreground-intense); }
+    .band .band-body p.band-love strong { font-weight: var(--text-weight-semi); }
     .pd-readbody { display: flex; flex-direction: column; gap: var(--spacing-4); }
     .pd-motto { font-family: var(--font-serif); font-style: normal; font-weight: var(--text-weight-reg); font-size: var(--text-size-xl); line-height: var(--text-line-height-tight); color: var(--color-foreground-intense); margin: var(--spacing-6) 0 var(--spacing-5); }   /* callout — matches .band .motto */
 
@@ -1672,6 +1674,7 @@
   <script src="data/chart-data.js"></script>
   <script src="data/glossary-terms.js"></script>
   <script src="data/transits.js"></script>
+  <script src="data/moon-love.js"></script>
   <script src="data/dashas.js"></script>
   <script src="data/access.js"></script>
   <script>
@@ -2297,6 +2300,22 @@
         return acc;
       }
 
+      // "How you show love" (data/moon-love.js): under-16s get the age-neutral version
+      var MONTH_IDX = { January: 0, February: 1, March: 2, April: 3, May: 4, June: 5, July: 6,
+        August: 7, September: 8, October: 9, November: 10, December: 11 };
+      function ageYears(chart) {
+        var m = /^(\d+) (\w+) (\d{4})/.exec((chart.birth && chart.birth.date) || "");
+        if (!m || !(m[2] in MONTH_IDX)) return 99;
+        var d = +m[1], mo = MONTH_IDX[m[2]], y = +m[3], now = new Date();
+        var a = now.getFullYear() - y;
+        if (now.getMonth() < mo || (now.getMonth() === mo && now.getDate() < d)) a--;
+        return a;
+      }
+      function moonLove(chart, sign) {
+        var e = (window.VEDIC_MOON_LOVE || {})[sign];
+        return e ? (ageYears(chart) < 16 ? e.young : e.adult) : null;
+      }
+
       function renderPlanet(p) {
         detailEl.innerHTML = "";
 
@@ -2335,6 +2354,11 @@
         var readBody = el("div", "pd-readbody dd");
         if (p.motto) readBody.appendChild(el("p", "pd-motto", p.motto));
         (p.deepDive || []).forEach(function(para) { readBody.appendChild(el("p", "pd-body", para)); });
+        var love = p.name === "Moon" && moonLove(current, p.sign);
+        if (love) {
+          readBody.appendChild(el("h3", "pd-subhead pd-lovehead", "How you show love"));
+          var lp = el("p", "pd-body"); lp.textContent = love.text; readBody.appendChild(lp);
+        }
         readWrap.appendChild(readBody);
         cat.appendChild(readWrap);
         cat.appendChild(el("hr", "pd-divider"));
@@ -2791,6 +2815,10 @@
           if (o.motto) { var m = el("p", "motto"); m.textContent = o.motto; text.appendChild(m); }
           var body = el("div", "band-body");
           o.paras.forEach(function(t) { if (t) { var p = el("p"); p.textContent = t; body.appendChild(p); } });
+          if (o.extra) {
+            var ex = el("p", "band-love"), exl = el("strong"); exl.textContent = o.extra.label + " ";
+            ex.appendChild(exl); ex.appendChild(txt(o.extra.text)); body.appendChild(ex);
+          }
           text.appendChild(body);
           if (o.link) { var a = el("a", "band-link", o.link.label + " →"); a.href = o.link.href; text.appendChild(a); }
           if (o.cols) {
@@ -2829,6 +2857,7 @@
             // TRIAL: a planet with `overviewNote` (Kara's Sun so far) shows card + note here,
             // leaving the full reading to Planets. Others still borrow deepDive[0].
             paras: p.overviewNote ? [p.cardBlurb, p.overviewNote] : [p.cardBlurb, p.deepDive && p.deepDive[0]],
+            extra: p.name === "Moon" && moonLove(chart, p.sign) ? { label: "How you show love.", text: moonLove(chart, p.sign).summary } : null,
             link: { href: "#planets/" + p.name.toLowerCase(), label: "See your " + p.name + " in Planets" }
           });
         });
